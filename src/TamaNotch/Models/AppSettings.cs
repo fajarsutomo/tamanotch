@@ -196,6 +196,14 @@ public class AppSettings
 
     /// <summary>Sticky note (akun dan catatan) di island; teks biasa di notes.json.</summary>
     public bool EnableNotes { get; set; } = true;
+    /// <summary>Sticky note dilepas ke jendela sendiri (daftar vertikal); posisi dan ukuran jendela diingat.</summary>
+    public bool IsNotesWindowOpen { get; set; } = false;
+    public double NotesWindowLeft { get; set; } = -1;
+    public double NotesWindowTop { get; set; } = -1;
+    public double NotesWindowWidth { get; set; } = 360;
+    public double NotesWindowHeight { get; set; } = 560;
+    /// <summary>Jendela sticky note diperkecil menjadi satu baris (seperti mini player Radio).</summary>
+    public bool IsNotesWindowCompact { get; set; } = false;
 
     /// <summary>Monitor sistem (CPU, memori, disk, jaringan, GPU) sebagai panel di island.</summary>
     public bool EnableSystemMonitor { get; set; } = true;

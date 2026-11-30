@@ -44,8 +44,8 @@ public partial class MainViewModel
     /// <summary>Sticky note dan monitor sistem memakai seluruh lebar island; panel lain lebar tetap.</summary>
     public bool IsEmbeddedPanelFullWidth => _embeddedPanel is PanelNotes or PanelMonitor;
 
-    /// <summary>Penanda aktif (bingkai hijau) ikon sticky note dan monitor saat panelnya terbuka.</summary>
-    public bool IsNotesPanelOpen => _embeddedPanel == PanelNotes;
+    /// <summary>Penanda aktif (bingkai hijau) ikon sticky note dan monitor saat panelnya (atau jendela lepasnya) terbuka.</summary>
+    public bool IsNotesPanelOpen => _embeddedPanel == PanelNotes || Settings.IsNotesWindowOpen;
 
     public bool IsMonitorPanelOpen => _embeddedPanel == PanelMonitor;
 

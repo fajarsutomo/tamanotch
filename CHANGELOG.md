@@ -11,10 +11,14 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
-## [Belum dirilis]
+## [1.10.0] - 2026-11-30
+
+### Ditambahkan
+- **Sticky note bisa dilepas dari island** ke jendela sendiri lewat tombol "Lepas" (ikon jendela baru) di header panel. Di jendela, akun dan catatan disusun **vertikal** (satu kolom) dan daftarnya mengisi tinggi jendela; jendela bisa diseret, diubah ukurannya lewat sudut kanan bawah, dan posisi serta ukurannya diingat. Jendela dibuka lagi otomatis saat TAMANOTCH start bila terakhir masih terbuka. Selama jendela terbuka, ikon sticky note di island ditandai aktif dan menekannya memunculkan jendela itu (bukan panel kedua). Tombol tutup di jendela mengembalikan sticky note ke island; mematikan fitur sticky note juga menutup jendelanya.
+- **Jendela sticky note bisa diperkecil menjadi satu baris** (seperti mini player Radio) lewat tombol ˄ di header. Baris itu menampilkan jumlah akun dan catatan; tekan baris atau tombol ˅ untuk memperluas lagi ke ukuran terakhir. Status diperkecil diingat antarsesi.
 
 ### Diubah
-- Atribusi asal fork kini DRANOTCH v1.8.5 (README, LICENSE). Tag DRANOTCH lama di repo diberi awalan `upstream-` (mis. `upstream-v1.6.0`) agar tidak tertukar dengan tag TAMANOTCH; tag `vX.Y.Z` tanpa awalan selalu milik TAMANOTCH. Versi cadangan di halaman unduhan (`docs/index.html`) diganti dari v1.8.4 ke v1.9.0.
+- Atribusi asal fork kini DRANOTCH v1.8.5 (README, LICENSE). Tag DRANOTCH lama di repo diberi awalan `upstream-` (mis. `upstream-v1.6.0`) agar tidak tertukar dengan tag TAMANOTCH; tag `vX.Y.Z` tanpa awalan selalu milik TAMANOTCH. Versi cadangan di halaman unduhan (`docs/index.html`) diganti dari v1.8.4 ke v1.10.0.
 
 ## [1.9.0] - 2026-11-23
 

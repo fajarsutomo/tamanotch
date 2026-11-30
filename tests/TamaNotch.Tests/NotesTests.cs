@@ -196,6 +196,49 @@ public class NotesTests : IDisposable
     }
 
     [Fact]
+    public void Detach_MovesNotesFromIslandToOwnWindow_AndIconDoesNotReembed()
+    {
+        var (vm, _) = CreateVm();
+        var windowRequests = 0;
+        vm.RequestNotesWindowStateChanged += () => windowRequests++;
+
+        vm.OnMouseEnter();
+        vm.OpenNotesCommand.Execute(null);
+        vm.DetachNotesCommand.Execute(null);
+
+        Assert.Null(vm.EmbeddedPanel);
+        Assert.True(vm.IsNotesWindowOpen);
+        Assert.True(vm.IsNotesPanelOpen); // ikon island tetap ditandai aktif
+        Assert.Equal(1, windowRequests);
+
+        // Ikon island memunculkan jendela, bukan menanam panel kedua.
+        vm.OpenNotesCommand.Execute(null);
+        Assert.Null(vm.EmbeddedPanel);
+        Assert.Equal(2, windowRequests);
+
+        vm.EnableNotes = false;
+        Assert.False(vm.IsNotesWindowOpen);
+    }
+
+    [Fact]
+    public void NotesWindow_MinimizesToOneRow_AndExpandsBack()
+    {
+        var (vm, _) = CreateVm();
+        Assert.True(vm.IsNotesWindowExpanded);
+
+        vm.MinimizeNotesWindowCommand.Execute(null);
+        Assert.True(vm.IsNotesWindowCompact);
+        Assert.False(vm.IsNotesWindowExpanded);
+        Assert.Equal("0 akun · 0 catatan", vm.NotesCompactLabel);
+
+        vm.AddNoteAccountCommand.Execute(null);
+        Assert.Equal("1 akun · 0 catatan", vm.NotesCompactLabel);
+
+        vm.ExpandNotesWindowCommand.Execute(null);
+        Assert.False(vm.IsNotesWindowCompact);
+    }
+
+    [Fact]
     public void SettingsViewModel_EnableNotes_PersistsSetting()
     {
         var settings = new ViewModelTestFactory.MemorySettings();

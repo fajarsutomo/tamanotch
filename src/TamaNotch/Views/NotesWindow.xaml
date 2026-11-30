@@ -1,0 +1,73 @@
+<Window x:Class="TamaNotch.Views.NotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="clr-namespace:TamaNotch.Helpers"
+        xmlns:helpers="clr-namespace:TamaNotch.Helpers"
+        xmlns:views="clr-namespace:TamaNotch.Views"
+        Title="TAMANOTCH - Sticky Note"
+        Width="360" Height="560" MinWidth="280" MinHeight="260"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        Foreground="{DynamicResource ThemeText}"
+        Topmost="{Binding Settings.AlwaysOnTop}"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual">
+
+    <Window.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Border Background="{DynamicResource ThemeSurfaceDeep}"
+                BorderBrush="{DynamicResource ThemeLine}"
+                BorderThickness="1.2"
+                CornerRadius="20"
+                MouseDown="Border_MouseDown">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="5" BlurRadius="18" Opacity="0.75"/>
+            </Border.Effect>
+
+            <Grid>
+                <!-- Mode diperkecil: satu baris (ikon, ringkasan, perluas, tutup) -->
+                <Grid Visibility="{Binding IsNotesWindowCompact, Converter={StaticResource BoolToVis}}"
+                      Height="50" Margin="10,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Width="34" Height="34" CornerRadius="9" Margin="0,0,8,0"
+                            Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1">
+                        <icons:IconPath Kind="StickyNote" Width="16" Height="16" Fill="{DynamicResource MetallicSilverBrush}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="{DynamicResource ThemeSurfaceDeep}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1.2"
+                            CornerRadius="12" Height="34" Margin="0,0,8,0" Padding="10,2" Cursor="Hand"
+                            ToolTip="Perluas sticky note">
+                        <Border.InputBindings>
+                            <MouseBinding MouseAction="LeftClick" Command="{Binding ExpandNotesWindowCommand}"/>
+                        </Border.InputBindings>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Sticky note" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding NotesCompactLabel}" FontSize="11" Foreground="{DynamicResource ThemeTextMuted}"
+                                       Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ExpandNotesWindowCommand}"
+                                Content="{icons:Icon ChevronDown}" ToolTip="Perluas sticky note" Margin="0,0,3,0"/>
+                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Click="CompactClose_Click"
+                                Content="{icons:Icon Close}" ToolTip="Tutup (kembali ke island)"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Mode penuh: daftar akun dan catatan disusun vertikal (satu kolom) -->
+                <views:NotesPanel x:Name="Panel" IsDetached="True" CloseRequested="Panel_CloseRequested"
+                                  Visibility="{Binding IsNotesWindowExpanded, Converter={StaticResource BoolToVis}}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

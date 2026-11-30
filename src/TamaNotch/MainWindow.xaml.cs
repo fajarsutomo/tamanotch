@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private RadioWindow? _radioWindow;
     private QuranWindow? _quranWindow;
     private ClaudeUsageWindow? _claudeUsageWindow;
+    private NotesWindow? _notesWindow;
     private LiveTvWindow? _liveTvWindow;
     private MusicWindow? _musicWindow;
     private TodoWindow? _todoWindow;
@@ -161,6 +162,7 @@ public partial class MainWindow : Window
         _viewModel.RequestOpenMusic += OpenMusic;
         _viewModel.RequestOpenBmkg += OpenBmkg;
         _viewModel.RequestOpenClaudeUsage += OpenClaudeUsage;
+        _viewModel.RequestNotesWindowStateChanged += () => Dispatcher.Invoke(UpdateNotesWindowState);
         _viewModel.RequestExit += () => Dispatcher.Invoke(ExitApplication);
         _viewModel.RequestComponentLayoutChanged += () => Dispatcher.Invoke(() =>
         {
@@ -172,6 +174,7 @@ public partial class MainWindow : Window
             UpdateRadioWindowState();
             UpdateQuranWindowState();
             UpdateClaudeUsageWindowState();
+            UpdateNotesWindowState();
             UpdateLiveTvWindowState();
         });
         _viewModel.RequestShowTrayNotification += (title, msg) => Dispatcher.Invoke(() => _trayService.ShowNotification(title, msg));
@@ -531,6 +534,7 @@ public partial class MainWindow : Window
         UpdatePrayerWindowState();
         UpdateBmkgWindowState();
         UpdateMusicWindowState();
+        UpdateNotesWindowState();
 
         await _viewModel.InitializeAsync();
     }
@@ -825,6 +829,48 @@ public partial class MainWindow : Window
         else
         {
             _claudeUsageWindow?.HideToNotch();
+        }
+    }
+
+    /// <summary>Jendela sticky note mengikuti IsNotesWindowOpen (tombol lepas di panel island, tutup di jendela).</summary>
+    private void UpdateNotesWindowState()
+    {
+        if (_viewModel.IsNotesWindowOpen && _viewModel.EnableNotes)
+        {
+            OpenNotesWindow();
+        }
+        else
+        {
+            _notesWindow?.HideToNotch();
+        }
+    }
+
+    private void OpenNotesWindow()
+    {
+        try
+        {
+            if (_notesWindow == null)
+            {
+                _notesWindow = new NotesWindow(_viewModel, _settingsService);
+                _notesWindow.Closed += (s, e) => _notesWindow = null;
+            }
+
+            if (_notesWindow.WindowState == WindowState.Minimized)
+            {
+                _notesWindow.WindowState = WindowState.Normal;
+            }
+
+            WindowAnimator.Cancel(_notesWindow);
+            _notesWindow.ShowFromNotch();
+            _notesWindow.Activate();
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show(
+                $"Tidak dapat membuka jendela Sticky Note:{Environment.NewLine}{ex.Message}",
+                "TAMANOTCH - Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
         }
     }
 
@@ -1640,6 +1686,7 @@ public partial class MainWindow : Window
         _radioWindow?.ForceClose();
         _quranWindow?.ForceClose();
         _claudeUsageWindow?.ForceClose();
+        _notesWindow?.ForceClose();
         _liveTvWindow?.ForceClose();
         _musicWindow?.ForceClose();
         _viewModel.RadioService.Dispose();

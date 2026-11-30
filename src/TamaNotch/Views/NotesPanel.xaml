@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="clr-namespace:TamaNotch.Helpers"
              xmlns:helpers="clr-namespace:TamaNotch.Helpers"
+             x:Name="Root"
              Foreground="{DynamicResource ThemeText}">
     <UserControl.Resources>
         <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
@@ -77,11 +78,11 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="ListRow" Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Header: tab, tambah, tutup -->
-        <Grid Grid.Row="0" Margin="0,0,0,8">
+        <!-- Header: tab, tambah, lepas, tutup (di jendela sendiri header juga dipakai untuk menyeret) -->
+        <Grid Grid.Row="0" Margin="0,0,0,8" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -120,6 +121,10 @@
                         Visibility="{Binding IsNotesAccountsTab, Converter={StaticResource BoolToVis}}" Content="{icons:Icon Plus}"/>
                 <Button Style="{StaticResource NoteIconButton}" ToolTip="Tambah catatan" Command="{Binding AddNoteTextCommand}"
                         Visibility="{Binding IsNotesTextsTab, Converter={StaticResource BoolToVis}}" Content="{icons:Icon Plus}"/>
+                <Button Style="{StaticResource NoteIconButton}" ToolTip="Lepas sticky note ke jendela sendiri" Command="{Binding DetachNotesCommand}"
+                        Visibility="{Binding IsDetached, ElementName=Root, Converter={StaticResource InverseBoolToVis}}" Content="{icons:Icon OpenInNew, Size=14}"/>
+                <Button Style="{StaticResource NoteIconButton}" ToolTip="Perkecil menjadi satu baris" Command="{Binding MinimizeNotesWindowCommand}"
+                        Visibility="{Binding IsDetached, ElementName=Root, Converter={StaticResource BoolToVis}}" Content="{icons:Icon ChevronUp}"/>
                 <Button Style="{StaticResource NoteIconButton}" ToolTip="Tutup" Click="CloseButton_Click" Content="{icons:Icon Close}"/>
             </StackPanel>
         </Grid>
@@ -129,17 +134,17 @@
 
         <Grid Grid.Row="2" Margin="0,0,-8,0">
             <!-- TAB AKUN -->
-            <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto"
+            <ScrollViewer MaxHeight="{Binding ListMaxHeight, ElementName=Root}" VerticalScrollBarVisibility="Auto"
                           Visibility="{Binding IsNotesAccountsTab, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                     <TextBlock Text="Belum ada akun. Tekan + untuk menambah (mis. login SAP)." FontSize="11.5"
                                Foreground="{DynamicResource ThemeTextMuted}" TextWrapping="Wrap" Margin="2,4,2,8"
                                Visibility="{Binding HasNoteAccounts, Converter={StaticResource InverseBoolToVis}}"/>
                     <ItemsControl ItemsSource="{Binding NoteAccounts}">
-                        <!-- 4 kolom (25%): kiri ke kanan, lalu baris baru -->
+                        <!-- Di island 4 kolom (25%): kiri ke kanan, lalu baris baru. Di jendela sendiri 1 kolom (vertikal). -->
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="4" VerticalAlignment="Top"/>
+                                <UniformGrid Columns="{Binding AccountColumns, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Top"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -204,17 +209,17 @@
             </ScrollViewer>
 
             <!-- TAB CATATAN -->
-            <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto"
+            <ScrollViewer MaxHeight="{Binding ListMaxHeight, ElementName=Root}" VerticalScrollBarVisibility="Auto"
                           Visibility="{Binding IsNotesTextsTab, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                     <TextBlock Text="Belum ada catatan. Tekan + untuk menambah." FontSize="11.5"
                                Foreground="{DynamicResource ThemeTextMuted}" TextWrapping="Wrap" Margin="2,4,2,8"
                                Visibility="{Binding HasNoteTexts, Converter={StaticResource InverseBoolToVis}}"/>
                     <ItemsControl ItemsSource="{Binding NoteTexts}">
-                        <!-- 2 kolom (50%): kiri ke kanan, lalu baris baru -->
+                        <!-- Di island 2 kolom (50%): kiri ke kanan, lalu baris baru. Di jendela sendiri 1 kolom (vertikal). -->
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="2" VerticalAlignment="Top"/>
+                                <UniformGrid Columns="{Binding TextColumns, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Top"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>

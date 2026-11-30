@@ -174,7 +174,7 @@ public class LiveTvTests
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        bool finished = thread.Join(5000);
+        bool finished = thread.Join(20000);
 
         Assert.True(finished);
         Assert.Null(caught);

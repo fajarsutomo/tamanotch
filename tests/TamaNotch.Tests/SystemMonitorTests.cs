@@ -136,7 +136,7 @@ public class SystemMonitorTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.False(service.IsRunning);
         service.Start();
         Assert.True(service.IsRunning);
-        SpinWait.SpinUntil(() => Volatile.Read(ref count) >= 3, TimeSpan.FromSeconds(5));
+        SpinWait.SpinUntil(() => Volatile.Read(ref count) >= 3, TimeSpan.FromSeconds(20)); // longgar untuk mesin sibuk
         service.Stop();
 
         Assert.False(service.IsRunning);

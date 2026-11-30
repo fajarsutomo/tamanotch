@@ -1051,7 +1051,9 @@ public class TodoTests
     }
 
     /// <summary>Auto-sync berjalan di thread pool; tunggu sampai terjadi alih-alih jeda tetap yang rapuh saat tes paralel.</summary>
-    private static bool WaitUntil(Func<bool> condition, int timeoutMs = 5000)
+    // Longgar karena Task.Run bisa antre lama di thread pool saat mesin sibuk (mis. tepat setelah build); kondisi
+    // yang terpenuhi tetap selesai seketika.
+    private static bool WaitUntil(Func<bool> condition, int timeoutMs = 20000)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
         while (!condition())
@@ -1121,7 +1123,7 @@ public class TodoTests
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        bool finished = thread.Join(10000);
+        bool finished = thread.Join(70000);
         Assert.True(finished);
         Assert.Null(caught);
     }

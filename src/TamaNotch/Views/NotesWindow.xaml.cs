@@ -36,20 +36,21 @@ public partial class NotesWindow : Window
         UpdateCompactMode(_viewModel.IsNotesWindowCompact);
     }
 
-    /// <summary>Tinggi jendela diperkecil: baris 50 + bingkai + margin bayangan 12 di atas dan bawah.</summary>
-    private const double CompactHeight = 50 + 2.4 + 24;
     private const double ExpandedMinHeight = 260;
 
     private bool _isSwitchingMode;
 
     /// <summary>
-    /// Diperkecil: satu baris dengan tinggi tetap dan ukuran dikunci. Diperluas: ukuran terakhir yang disimpan dan bisa
-    /// diubah lewat grip. Posisi atas tidak diubah. Ukuran hanya disimpan dalam mode penuh, dan tidak selama peralihan
-    /// (mengubah MinHeight langsung memicu SizeChanged dengan tinggi sementara).
+    /// Diperkecil: tinggi mengikuti isi satu baris (SizeToContent, seperti mini player Radio; tema Glass membuang margin
+    /// bayangan sehingga tinggi tetap tidak bisa dipakai) dan ukuran dikunci. Diperluas: ukuran terakhir yang disimpan dan
+    /// bisa diubah lewat grip. Posisi atas dikembalikan setelah layout karena pergantian ukuran sempat menggeser jendela
+    /// ke tepi atas layar. Ukuran hanya disimpan dalam mode penuh, dan tidak selama peralihan (mengubah MinHeight langsung
+    /// memicu SizeChanged dengan tinggi sementara).
     /// </summary>
     private void UpdateCompactMode(bool isCompact)
     {
         var savedHeight = _settingsService.CurrentSettings.NotesWindowHeight;
+        var top = Top;
         _isSwitchingMode = true;
         try
         {
@@ -57,10 +58,11 @@ public partial class NotesWindow : Window
             {
                 ResizeMode = ResizeMode.NoResize;
                 MinHeight = 0;
-                Height = CompactHeight;
+                SizeToContent = SizeToContent.Height;
             }
             else
             {
+                SizeToContent = SizeToContent.Manual;
                 MinHeight = ExpandedMinHeight;
                 Height = savedHeight >= ExpandedMinHeight ? savedHeight : 560;
                 ResizeMode = ResizeMode.CanResizeWithGrip;
@@ -69,6 +71,11 @@ public partial class NotesWindow : Window
         finally
         {
             _isSwitchingMode = false;
+        }
+
+        if (_isLoaded && !double.IsNaN(top))
+        {
+            Dispatcher.InvokeAsync(() => { if (Top != top) Top = top; }, System.Windows.Threading.DispatcherPriority.Loaded);
         }
     }
 

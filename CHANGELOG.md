@@ -11,6 +11,13 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.10.1] - 2026-11-30
+
+### Diperbaiki
+- **Sticky note yang diperkecil kini setipis mini player Radio.** Tingginya dihitung dari isi baris (sebelumnya angka tetap yang menyertakan margin bayangan; tema Liquid Glass membuang margin itu sehingga baris tampak lebih tebal). Posisi jendela tetap di tempat saat diperkecil atau diperluas.
+- **Auto-sync To-Do ke Google Drive tidak lagi bisa macet diam-diam.** Daftar tugas dulu disalin di thread latar; bila saat itu daftar sedang berubah, penyalinan gagal dan penanda "sedang sinkron" tidak pernah direset, sehingga semua auto-sync berikutnya terlewat sampai TAMANOTCH dijalankan ulang. Kini salinan diambil saat perubahan terjadi dan hanya salinan terbaru yang diunggah.
+- Tes yang bergantung waktu (auto-sync Todo, monitor sistem, jendela Live TV) tidak lagi gagal acak saat mesin sibuk, misalnya tepat setelah kompilasi di `scripts/build.ps1`.
+
 ## [1.10.0] - 2026-11-30
 
 ### Ditambahkan

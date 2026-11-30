@@ -376,60 +376,53 @@ public partial class MainViewModel
 
     private bool _isAutoSyncRunning = false;
 
-    private bool _hasPendingAutoSync = false;
+    /// <summary>Snapshot terbaru yang menunggu diunggah; null bila tidak ada.</summary>
+    private List<TodoItem>? _pendingAutoSyncSnapshot;
 
+    /// <summary>
+    /// Unggah daftar Todo ke Google Drive di latar. Snapshot diambil di thread pemanggil (thread yang mengubah Todos),
+    /// bukan di thread latar: membaca koleksi yang sedang diubah bisa melempar exception, dan dulu exception itu
+    /// membuat penanda "sedang berjalan" tidak pernah direset sehingga semua auto-sync berikutnya diam-diam terlewat.
+    /// Perubahan yang datang selama unggahan berjalan digabung; hanya snapshot terbaru yang diunggah berikutnya.
+    /// </summary>
     private void ScheduleAutoSync()
     {
         if (!_googleDriveSyncService.IsConnected || !Settings.GoogleDriveAutoSync) return;
 
+        var snapshot = Todos.Select(t => t.ToModel()).ToList();
         lock (_autoSyncLock)
         {
-            if (_isAutoSyncRunning)
-            {
-                _hasPendingAutoSync = true;
-                return;
-            }
+            _pendingAutoSyncSnapshot = snapshot;
+            if (_isAutoSyncRunning) return;
             _isAutoSyncRunning = true;
-            _hasPendingAutoSync = false;
         }
 
         _ = Task.Run(async () =>
         {
             while (true)
             {
-                List<TodoItem> snapshot;
-                if (System.Windows.Application.Current?.Dispatcher != null &&
-                    !System.Windows.Application.Current.Dispatcher.CheckAccess())
+                List<TodoItem>? next;
+                lock (_autoSyncLock)
                 {
-                    snapshot = await System.Windows.Application.Current.Dispatcher.InvokeAsync(
-                        () => Todos.Select(t => t.ToModel()).ToList());
-                }
-                else
-                {
-                    snapshot = Todos.Select(t => t.ToModel()).ToList();
+                    next = _pendingAutoSyncSnapshot;
+                    _pendingAutoSyncSnapshot = null;
+                    if (next == null)
+                    {
+                        _isAutoSyncRunning = false;
+                        break;
+                    }
                 }
 
                 try
                 {
                     if (_googleDriveSyncService.IsConnected && Settings.GoogleDriveAutoSync)
                     {
-                        await _googleDriveSyncService.UploadTodosAsync(snapshot);
+                        await _googleDriveSyncService.UploadTodosAsync(next);
                     }
                 }
                 catch (Exception ex)
                 {
                     System.Diagnostics.Debug.WriteLine($"AutoSync error: {ex.Message}");
-                }
-
-                lock (_autoSyncLock)
-                {
-                    if (_hasPendingAutoSync)
-                    {
-                        _hasPendingAutoSync = false;
-                        continue;
-                    }
-                    _isAutoSyncRunning = false;
-                    break;
                 }
             }
         });

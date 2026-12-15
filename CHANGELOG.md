@@ -19,6 +19,7 @@ Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai 
 - **Penanda aktif kini ikon hijau (#00BB77), bukan bingkai atau latar hijau.** Berlaku untuk ikon notch (radio/Al-Qur'an diputar, jendela atau panel terbuka), item yang sedang diputar di daftar Radio, Live TV, dan Al-Qur'an, tombol Pin dan Mode Bioskop Live TV, tombol Pin Spotify/YouTube Music/Jellyfin, tombol Karaoke, dan tab Akun/Catatan sticky note (teks hijau).
 - Tab BMKG yang aktif ditandai latar sedikit lebih terang, bukan bingkai berwarna; warna kategori ikon (cuaca, gempa, M ≥ 5.0, dirasakan) tetap.
 - Simbol emoji di tombol mode mini dan Karaoke (⏸ ⏭ ⏮ 🎤) diganti ikon vektor (Play, Pause, SkipNext, SkipPrevious, Microphone) agar seukuran dan bisa berubah warna saat aktif.
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti dari v1.10.0 ke v1.11.0.
 
 ### Ditambahkan
 - Tombol Pin di panel To-Do notch kini menunjukkan keadaan aktif (ikon hijau saat notch dipin).

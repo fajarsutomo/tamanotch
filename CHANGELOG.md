@@ -11,6 +11,23 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.11.0] - 2026-12-15
+
+### Diubah
+- **Tampilan tanpa bingkai.** Tombol, judul, kartu, dan kolom isian tidak lagi bergaris tepi di ketiga tema (Dark, Light, Glass). Bingkai lencana ikon dan pil di notch hanya muncul saat kursor di atasnya. Garis luar notch dan tepi kaca jendela tema Glass tetap ada.
+- **Tombol seukuran ikon.** Tombol ikon di notch (42 → 26), di header jendela mode penuh, di mode mini (Live TV PiP, Music, Radio, Al-Qur'an, sticky note), dan tombol pil di notch utama kini sekitar 24 px, tanpa latar; latar tipis hanya tampil saat hover. Tombol bertulisan tetap melebar mengikuti teksnya.
+- **Penanda aktif kini ikon hijau (#00BB77), bukan bingkai atau latar hijau.** Berlaku untuk ikon notch (radio/Al-Qur'an diputar, jendela atau panel terbuka), item yang sedang diputar di daftar Radio, Live TV, dan Al-Qur'an, tombol Pin dan Mode Bioskop Live TV, tombol Pin Spotify/YouTube Music/Jellyfin, tombol Karaoke, dan tab Akun/Catatan sticky note (teks hijau).
+- Tab BMKG yang aktif ditandai latar sedikit lebih terang, bukan bingkai berwarna; warna kategori ikon (cuaca, gempa, M ≥ 5.0, dirasakan) tetap.
+- Simbol emoji di tombol mode mini dan Karaoke (⏸ ⏭ ⏮ 🎤) diganti ikon vektor (Play, Pause, SkipNext, SkipPrevious, Microphone) agar seukuran dan bisa berubah warna saat aktif.
+
+### Ditambahkan
+- Tombol Pin di panel To-Do notch kini menunjukkan keadaan aktif (ikon hijau saat notch dipin).
+
+### Diperbaiki
+- Tab Akun/Catatan sticky note yang aktif kini benar-benar ditandai; latar penandanya dulu tidak pernah tampil karena templatnya memakai latar transparan tetap.
+- Sub-tab gempa "M ≥ 5.0" dan "Dirasakan" yang aktif kini berbeda latar dari yang tidak aktif.
+- Tombol Pin dan Mode Bioskop Live TV tidak lagi memakai warna latar tema Dark di tema Light dan Glass.
+
 ## [1.10.1] - 2026-11-30
 
 ### Diperbaiki

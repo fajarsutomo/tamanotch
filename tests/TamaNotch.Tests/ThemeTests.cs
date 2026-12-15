@@ -172,7 +172,7 @@ public class ThemeTests
     {
         var controls = File.ReadAllText(Path.Combine(SrcDir(), "Themes", "Controls.xaml"));
         Assert.Contains("x:Key=\"WindowControlButton\"", controls);
-        Assert.Contains("Value=\"28\"", controls);
+        Assert.Contains("Value=\"24\"", controls);
 
         foreach (var name in new[] { "LiveTvWindow", "BmkgWindow", "RadioPanel", "QuranPanel", "PrayerPanel", "ClaudeUsagePanel" })
         {

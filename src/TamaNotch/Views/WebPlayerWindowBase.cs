@@ -215,8 +215,9 @@ public abstract class WebPlayerWindowBase : Window
         if (PinToggle == null) return;
         if (Topmost)
         {
-            PinToggle.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Options.AccentHex));
-            PinToggle.Foreground = System.Windows.Media.Brushes.White;
+            // Aktif = ikon hijau, tanpa latar warna merek
+            PinToggle.Background = System.Windows.Media.Brushes.Transparent;
+            PinToggle.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00BB77"));
             PinToggle.ToolTip = "Mode Mengambang AKTIF (Selalu di atas). Klik untuk lepas.";
         }
         else

@@ -356,18 +356,28 @@ public partial class LiveTvWindow : Window
     private void UpdatePinVisuals()
     {
         if (PinTopmostButton == null) return;
-        if (Topmost)
-        {
-            PinTopmostButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E3A2B"));
-            PinTopmostButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#30D158"));
-            PinTopmostButton.ToolTip = "Selalu di Atas AKTIF (Klik untuk menonaktifkan)";
-        }
-        else
-        {
-            PinTopmostButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E26"));
-            PinTopmostButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#303042"));
-            PinTopmostButton.ToolTip = "Selalu di Atas NONAKTIF (Klik untuk mengaktifkan)";
-        }
+        // Aktif = ikon hijau tanpa bingkai; nonaktif = kembali ke gaya WindowControlButton
+        SetActiveIcon(PinTopmostButton, Topmost);
+        PinTopmostButton.ToolTip = Topmost
+            ? "Selalu di Atas AKTIF (Klik untuk menonaktifkan)"
+            : "Selalu di Atas NONAKTIF (Klik untuk mengaktifkan)";
+    }
+
+    private static readonly SolidColorBrush ActiveIconBrush = CreateFrozenBrush("#00BB77");
+
+    private static SolidColorBrush CreateFrozenBrush(string hex)
+    {
+        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        brush.Freeze();
+        return brush;
+    }
+
+    private static void SetActiveIcon(System.Windows.Controls.Button button, bool active)
+    {
+        button.ClearValue(BackgroundProperty);
+        button.ClearValue(BorderBrushProperty);
+        if (active) button.Foreground = ActiveIconBrush;
+        else button.ClearValue(ForegroundProperty);
     }
 
     private void CinemaModeButton_Click(object sender, RoutedEventArgs e)
@@ -379,18 +389,10 @@ public partial class LiveTvWindow : Window
     private void UpdateCinemaButtonVisuals()
     {
         if (CinemaModeButton == null) return;
-        if (_isCinemaMode)
-        {
-            CinemaModeButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#283850"));
-            CinemaModeButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#5882C8"));
-            CinemaModeButton.ToolTip = "Mode Bioskop Aktif (Klik untuk menampilkan kembali daftar saluran TV)";
-        }
-        else
-        {
-            CinemaModeButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E26"));
-            CinemaModeButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#303042"));
-            CinemaModeButton.ToolTip = "Mode Bioskop (Sembunyikan daftar saluran agar layar TV lebih fokus)";
-        }
+        SetActiveIcon(CinemaModeButton, _isCinemaMode);
+        CinemaModeButton.ToolTip = _isCinemaMode
+            ? "Mode Bioskop Aktif (Klik untuk menampilkan kembali daftar saluran TV)"
+            : "Mode Bioskop (Sembunyikan daftar saluran agar layar TV lebih fokus)";
     }
 
     private void Header_MouseDown(object sender, MouseButtonEventArgs e)

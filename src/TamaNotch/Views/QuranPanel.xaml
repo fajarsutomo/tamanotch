@@ -78,8 +78,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Width="34" Height="34" CornerRadius="9" Margin="0,0,8,0"
-                    Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1">
+            <Border Grid.Column="0" Width="20" Height="34" Margin="0,0,8,0">
                 <Path Data="{DynamicResource QuranIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}" Width="16" Height="16" Stretch="Uniform"
                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
@@ -116,17 +115,17 @@
             </Border>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ToggleQuranPlayPauseCommand}"
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ToggleQuranPlayPauseCommand}"
                         ToolTip="Putar / Jeda">
                     <Grid>
-                        <icons:IconPath Kind="ChevronRight" Width="12" Height="12" Visibility="{Binding IsQuranPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                        <TextBlock Text="⏸" FontSize="10" Visibility="{Binding IsQuranPlaying, Converter={StaticResource BoolToVis}}"/>
+                        <icons:IconPath Kind="Play" Width="14" Height="14" Visibility="{Binding IsQuranPlaying, Converter={StaticResource InverseBoolToVis}}"/>
+                        <icons:IconPath Kind="Pause" Width="14" Height="14" Visibility="{Binding IsQuranPlaying, Converter={StaticResource BoolToVis}}"/>
                     </Grid>
                 </Button>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding NextQuranCommand}" Content="⏭" ToolTip="Surah Berikutnya"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding RandomQuranCommand}" Content="{icons:Icon Shuffle}" ToolTip="Surah Acak"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ExpandQuranWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Al-Qur'an"/>
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding NextQuranCommand}" Content="{icons:Icon SkipNext}" ToolTip="Surah Berikutnya"/>
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding RandomQuranCommand}" Content="{icons:Icon Shuffle}" ToolTip="Surah Acak"/>
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ExpandQuranWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas"/>
+                <Button Style="{DynamicResource MiniIconButton}" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Al-Qur'an"/>
             </StackPanel>
         </Grid>
 
@@ -148,7 +147,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1" Margin="0,0,8,0" VerticalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="8" Background="Transparent" Margin="0,0,8,0" VerticalAlignment="Center">
                         <Path Data="{DynamicResource QuranIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}" Width="15" Height="15" Stretch="Uniform"
                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -177,9 +176,9 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Command="{Binding MinimizeQuranWindowCommand}"
+                    <Button Style="{DynamicResource WindowControlButton}" Command="{Binding MinimizeQuranWindowCommand}"
                             Content="{icons:Icon ChevronUp}" ToolTip="Perkecil ke Mini Player" Margin="0,0,3,0"/>
-                    <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Click="CloseButton_Click"
+                    <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click"
                             Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Al-Qur'an (bacaan tetap berjalan di latar belakang)"/>
                 </StackPanel>
             </Grid>
@@ -338,16 +337,14 @@
                                                 <Style TargetType="Border">
                                                     <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
-                                                            <Setter Property="Background" Value="#30D158"/>
-                                                        </DataTrigger>
+
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
                                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Number}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBody}"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                                                <icons:IconPath Kind="MusicNote" Width="12" Height="12" Fill="#000000"
+                                                <icons:IconPath Kind="MusicNote" Width="12" Height="12" Fill="#00BB77"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}}"/>
                                             </Grid>
                                         </Border>

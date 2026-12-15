@@ -8,8 +8,9 @@
     <SolidColorBrush x:Key="ThemeSurfaceRaised" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="ThemeSurfaceHigh" Color="#D9DCE6"/>
     <!-- Garis -->
-    <SolidColorBrush x:Key="ThemeLine" Color="#D5D8E2"/>
-    <SolidColorBrush x:Key="ThemeLineStrong" Color="#B3B9CA"/>
+    <!-- Desain tanpa bingkai: garis tepi tombol, kartu, dan judul transparan; kunci tetap ada agar gaya lama dan tema lain cocok -->
+    <SolidColorBrush x:Key="ThemeLine" Color="Transparent"/>
+    <SolidColorBrush x:Key="ThemeLineStrong" Color="Transparent"/>
     <!-- Teks -->
     <SolidColorBrush x:Key="ThemeText" Color="#14161C"/>
     <SolidColorBrush x:Key="ThemeTextBody" Color="#2B2F3A"/>
@@ -24,8 +25,9 @@
     <SolidColorBrush x:Key="LuxuryNotchBorderBrush" Color="#C9CDDA"/>
     <SolidColorBrush x:Key="LuxuryPillBackgroundBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="MetallicIconBadgeBgBrush" Color="#EEF0F5"/>
-    <SolidColorBrush x:Key="MetallicIconBadgeBorderBrush" Color="#D5D9E3"/>
-    <SolidColorBrush x:Key="NotchPillBorderBrush" Color="#D0D4E0"/>
+    <!-- Lencana ikon dan pil tanpa bingkai; bingkai hanya muncul saat hover (brush *Hover* di bawah) -->
+    <SolidColorBrush x:Key="MetallicIconBadgeBorderBrush" Color="Transparent"/>
+    <SolidColorBrush x:Key="NotchPillBorderBrush" Color="Transparent"/>
     <SolidColorBrush x:Key="NotchPillHoverBorderBrush" Color="#9AA2BA"/>
     <SolidColorBrush x:Key="NotchBadgeHoverBorderBrush" Color="#60000000"/>
 

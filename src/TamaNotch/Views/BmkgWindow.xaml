@@ -252,9 +252,9 @@
 
                     <!-- Quick Controls -->
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding RefreshBmkgCommand}" Content="{icons:Icon Refresh}" ToolTip="Muat Ulang Data BMKG"/>
-                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ExpandBmkgWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Jendela BMKG"/>
-                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Tutup Jendela BMKG"/>
+                        <Button Style="{DynamicResource WindowControlButton}" Command="{Binding RefreshBmkgCommand}" Content="{icons:Icon Refresh}" ToolTip="Muat Ulang Data BMKG"/>
+                        <Button Style="{DynamicResource WindowControlButton}" Command="{Binding ExpandBmkgWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Jendela BMKG"/>
+                        <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Tutup Jendela BMKG"/>
                     </StackPanel>
                 </Grid>
 
@@ -305,25 +305,25 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding RefreshBmkgCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding RefreshBmkgCommand}"
                                     ToolTip="Perbarui Data Cuaca &amp; Gempa BMKG Sekarang" Margin="0,0,3,0">
                                 <icons:IconPath Kind="Refresh" Width="12" Height="12" Fill="#7DD3FC"/>
                             </Button>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding TestBmkgAlertCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding TestBmkgAlertCommand}"
                                     ToolTip="Simulasi Banner Peringatan Gempa di Notch" Margin="0,0,3,0">
                                 <Path Data="M 12,3 A 6,6 0 0 1 18,9 V 14 L 20,16 V 17 H 4 V 16 L 6,14 V 9 A 6,6 0 0 1 12,3 Z M 10,19 A 2,2 0 0 0 14,19"
                                       Stroke="#FFD43B" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                       Width="12" Height="12" Stretch="Uniform"/>
                             </Button>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding OpenSettingsCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding OpenSettingsCommand}"
                                     ToolTip="Buka Pengaturan TAMANOTCH" Margin="0,0,3,0">
                                 <icons:IconPath Kind="Settings" Width="12" Height="12" Fill="{DynamicResource ThemeText}"/>
                             </Button>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding MinimizeBmkgWindowCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding MinimizeBmkgWindowCommand}"
                                     ToolTip="Kecilkan ke Mode Compact" Margin="0,0,3,0">
                                 <icons:IconPath Kind="ChevronUp" Width="12" Height="12" Fill="{DynamicResource ThemeText}"/>
                             </Button>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Click="CloseButton_Click"
+                            <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click"
                                     ToolTip="Tutup Jendela Cuaca &amp; Gempa BMKG">
                                 <icons:IconPath Kind="Close" Width="12" Height="12" Fill="#FF8787"/>
                             </Button>
@@ -357,7 +357,6 @@
                                     <ControlTemplate.Triggers>
                                         <DataTrigger Binding="{Binding IsBmkgWeatherTab}" Value="True">
                                             <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
-                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="#5C7CFA"/>
                                         </DataTrigger>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource ThemeSurfaceHigh}"/>
@@ -389,7 +388,6 @@
                                     <ControlTemplate.Triggers>
                                         <DataTrigger Binding="{Binding IsBmkgEarthquakeTab}" Value="True">
                                             <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
-                                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="#FF6B8B"/>
                                         </DataTrigger>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
@@ -845,7 +843,6 @@
                                         <ControlTemplate.Triggers>
                                             <DataTrigger Binding="{Binding IsBmkgEqAutoTab}" Value="True">
                                                 <Setter TargetName="SubBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
-                                                <Setter TargetName="SubBorder" Property="BorderBrush" Value="#FF6B8B"/>
                                             </DataTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -863,8 +860,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <DataTrigger Binding="{Binding IsBmkgEqTerkiniTab}" Value="True">
-                                                <Setter TargetName="SubBorder" Property="Background" Value="{DynamicResource ThemeSurface}"/>
-                                                <Setter TargetName="SubBorder" Property="BorderBrush" Value="#FFB74D"/>
+                                                <Setter TargetName="SubBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                                             </DataTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -882,8 +878,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <DataTrigger Binding="{Binding IsBmkgEqDirasakanTab}" Value="True">
-                                                <Setter TargetName="SubBorder" Property="Background" Value="{DynamicResource ThemeSurface}"/>
-                                                <Setter TargetName="SubBorder" Property="BorderBrush" Value="#30D158"/>
+                                                <Setter TargetName="SubBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                                             </DataTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>

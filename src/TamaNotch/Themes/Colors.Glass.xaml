@@ -8,8 +8,9 @@
     <SolidColorBrush x:Key="ThemeSurfaceRaised" Color="#33FFFFFF"/>
     <SolidColorBrush x:Key="ThemeSurfaceHigh" Color="#4DFFFFFF"/>
     <!-- Garis -->
-    <SolidColorBrush x:Key="ThemeLine" Color="#33FFFFFF"/>
-    <SolidColorBrush x:Key="ThemeLineStrong" Color="#66FFFFFF"/>
+    <!-- Desain tanpa bingkai: garis tepi tombol, kartu, dan judul transparan; kunci tetap ada agar gaya lama dan tema lain cocok -->
+    <SolidColorBrush x:Key="ThemeLine" Color="Transparent"/>
+    <SolidColorBrush x:Key="ThemeLineStrong" Color="Transparent"/>
     <!-- Teks -->
     <SolidColorBrush x:Key="ThemeText" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="ThemeTextBody" Color="#F0F0F2"/>
@@ -25,18 +26,9 @@
     <SolidColorBrush x:Key="LuxuryNotchBorderBrush" Color="#59FFFFFF"/>
     <SolidColorBrush x:Key="LuxuryPillBackgroundBrush" Color="#26FFFFFF"/>
     <SolidColorBrush x:Key="MetallicIconBadgeBgBrush" Color="#24FFFFFF"/>
-    <!-- Tepi kaca (specular rim): terang di atas, memudar, menyala tipis di bawah -->
-    <LinearGradientBrush x:Key="MetallicIconBadgeBorderBrush" StartPoint="0,0" EndPoint="0.3,1">
-        <GradientStop Color="#B3FFFFFF" Offset="0.0"/>
-        <GradientStop Color="#26FFFFFF" Offset="0.45"/>
-        <GradientStop Color="#14FFFFFF" Offset="0.7"/>
-        <GradientStop Color="#4DFFFFFF" Offset="1.0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="NotchPillBorderBrush" StartPoint="0,0" EndPoint="0.2,1">
-        <GradientStop Color="#99FFFFFF" Offset="0.0"/>
-        <GradientStop Color="#1FFFFFFF" Offset="0.5"/>
-        <GradientStop Color="#40FFFFFF" Offset="1.0"/>
-    </LinearGradientBrush>
+    <!-- Lencana ikon dan pil tanpa bingkai; bingkai hanya muncul saat hover (brush *Hover* di bawah). Tepi kaca jendela tetap dari GlassBackdrop. -->
+    <SolidColorBrush x:Key="MetallicIconBadgeBorderBrush" Color="Transparent"/>
+    <SolidColorBrush x:Key="NotchPillBorderBrush" Color="Transparent"/>
     <SolidColorBrush x:Key="NotchPillHoverBorderBrush" Color="#80FFFFFF"/>
     <SolidColorBrush x:Key="NotchBadgeHoverBorderBrush" Color="#99FFFFFF"/>
 

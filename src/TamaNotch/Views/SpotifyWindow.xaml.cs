@@ -220,8 +220,9 @@ public partial class SpotifyWindow : Window
         if (PinButton == null) return;
         if (Topmost)
         {
-            PinButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1DB954"));
-            PinButton.Foreground = System.Windows.Media.Brushes.White;
+            // Aktif = ikon hijau, tanpa latar
+            PinButton.Background = System.Windows.Media.Brushes.Transparent;
+            PinButton.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00BB77"));
             PinButton.ToolTip = "Mode Mengambang AKTIF (Selalu di atas). Klik untuk lepas.";
         }
         else

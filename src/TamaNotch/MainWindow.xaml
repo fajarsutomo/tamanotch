@@ -116,15 +116,17 @@
             </Setter>
         </Style>
 
+        <!-- Tombol pil tanpa latar dan bingkai; tombol ikon seukuran ikon (ikon 14 + padding 5 = 24).
+             Latar tipis hanya saat hover. Tag="True" = keadaan aktif: ikon hijau #00BB77. -->
         <Style x:Key="SmallPillButton" TargetType="Button">
-            <Setter Property="Background" Value="{DynamicResource LuxuryPillBackgroundBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextBody}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeLineStrong}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="11,5"/>
-            <Setter Property="Margin" Value="2.5,0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="1,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -133,19 +135,21 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
+                                CornerRadius="6"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource ThemeSurfaceHigh}"/>
-                                <Setter TargetName="PillBorder" Property="BorderBrush" Value="#565672"/>
                                 <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="PillBorder" Property="Background" Value="#404058"/>
+                                <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                             </Trigger>
+                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                <Setter Property="Foreground" Value="#00BB77"/>
+                            </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -373,20 +377,20 @@
             </Style.Triggers>
         </Style>
         <!-- Style untuk Badge 5 Ikon Notch saat Hover -->
+        <!-- Lencana seukuran ikon, tanpa latar dan bingkai; latar tipis hanya saat hover.
+             Warna ikon diambil dari TextElement.Foreground lencana (ikon mengikatnya lewat RelativeSource Self). -->
         <Style x:Key="NotchIconBadgeStyle" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource MetallicIconBadgeBgBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource MetallicIconBadgeBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1.2"/>
-            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource MetallicSilverBrush}"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="{DynamicResource ThemeSurfaceHigh}"/>
-                    <Setter Property="BorderBrush" Value="{Binding HoverRingBrush, TargetNullValue={StaticResource NotchBadgeHoverBorderBrush}, FallbackValue={StaticResource NotchBadgeHoverBorderBrush}}"/>
                 </Trigger>
-                <!-- Penanda aktif (sedang memutar / jendela atau panel terbuka): bingkai hijau. Tag diisi tiap tombol. -->
+                <!-- Penanda aktif (sedang memutar / jendela atau panel terbuka): ikon hijau. Tag diisi tiap tombol. -->
                 <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
-                    <Setter Property="BorderBrush" Value="#30D158"/>
-                    <Setter Property="BorderThickness" Value="1.6"/>
+                    <Setter Property="TextElement.Foreground" Value="#00BB77"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -693,7 +697,7 @@
 
                                     <!-- Tombol YT Music di dalam Komponen Musik (Icon Saja - Ukuran Presisi) -->
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenYouTubeMusicCommand}"
-                                            ToolTip="Buka Pemutar YouTube Music" Width="26" Height="26" Padding="0" Margin="0,0,3,0" VerticalAlignment="Center">
+                                            ToolTip="Buka Pemutar YouTube Music" Width="24" Height="24" Padding="0" Margin="0,0,3,0" VerticalAlignment="Center">
                                         <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Ellipse Fill="#FF0033" Width="14" Height="14"/>
                                             <Path Data="M 0,0 L 5.5,3.5 L 0,7 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
@@ -702,57 +706,57 @@
 
                                     <!-- Tombol Spotify di dalam Komponen Musik (Icon Saja - Ukuran Presisi) -->
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}"
-                                            ToolTip="Buka Pemutar Spotify" Width="26" Height="26" Padding="0" Margin="0" VerticalAlignment="Center">
+                                            ToolTip="Buka Pemutar Spotify" Width="24" Height="24" Padding="0" Margin="0" VerticalAlignment="Center">
                                         <Path Data="{StaticResource SpotifyIconGeometry}" Fill="#1DB954" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                     </Button>
 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenJellyfinCommand}"
-                                            ToolTip="Buka Pemutar Jellyfin (myFlix)" Width="26" Height="26" Padding="0" Margin="0" VerticalAlignment="Center">
+                                            ToolTip="Buka Pemutar Jellyfin (myFlix)" Width="24" Height="24" Padding="0" Margin="0" VerticalAlignment="Center">
                                         <Path Data="{StaticResource JellyfinIconGeometry}" Fill="{StaticResource JellyfinBrush}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                     </Button>
                                 </StackPanel>
                             </Border>
 
                             <!-- 1b. Tombol Ikon Musik Saja (Muncul saat Pemutar Musik dalam Mode Pelebaran / Pelepasan) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="True" Margin="2,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="True" Margin="2,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowMusicIconInNotch, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Pemutar Musik sedang dibuka (Klik untuk satukan kembali ke notch utama)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding CloseMusicWindowCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryMusicNoteGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryMusicNoteGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 2. Radio Online -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsRadioPlaying}" Margin="2,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsRadioPlaying}" Margin="2,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     ToolTip="{Binding RadioNotchTooltip}">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenRadioCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryRadioIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryRadioIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 2b. Live TV (Famelack) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsLiveTvActiveOrOpen}" Margin="0,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsLiveTvActiveOrOpen}" Margin="0,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     ToolTip="{Binding LiveTvNotchTooltip}">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenLiveTvCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryLiveTvIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryLiveTvIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 2c. Al-Qur'an (murottal per surah) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsQuranPlaying}" Margin="0,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsQuranPlaying}" Margin="0,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     ToolTip="{Binding QuranNotchTooltip}">
                                 <Border.InputBindings>
@@ -760,13 +764,13 @@
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource QuranIconGeometry}"
-                                          Fill="{DynamicResource MetallicSilverBrush}"
+                                          Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 2d. Pemakaian Claude (kuota sesi 5 jam / mingguan) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding EnableClaudeUsage}" Margin="0,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding EnableClaudeUsage}" Margin="0,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Pemakaian Claude (kuota 5 jam / 7 hari)">
                                 <Border.InputBindings>
@@ -774,29 +778,29 @@
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource ClaudeUsageIconGeometry}"
-                                          Fill="{DynamicResource MetallicSilverBrush}"
+                                          Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 2e. Sticky note (akun SAP, catatan) - tampil sebagai panel di island -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsNotesPanelOpen}" Margin="0,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsNotesPanelOpen}" Margin="0,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowNotesBadge, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Sticky note (akun dan catatan)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenNotesCommand}"/>
                                 </Border.InputBindings>
-                                <icons:IconPath Kind="StickyNote" Width="18" Height="18" Fill="{DynamicResource MetallicSilverBrush}"/>
+                                <icons:IconPath Kind="StickyNote" Width="18" Height="18" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
                             </Border>
 
                             <!-- 2f. Monitor sistem (CPU, memori, disk, jaringan, GPU) - panel di island -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsMonitorPanelOpen}" Margin="0,0,6,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsMonitorPanelOpen}" Margin="0,0,6,0" Cursor="Hand"
                                     Visibility="{Binding ShowMonitorBadge, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Monitor sistem (CPU, memori, disk, jaringan, GPU)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenMonitorCommand}"/>
                                 </Border.InputBindings>
-                                <icons:IconPath Kind="Memory" Width="18" Height="18" Fill="{DynamicResource MetallicSilverBrush}"/>
+                                <icons:IconPath Kind="Memory" Width="18" Height="18" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
                             </Border>
                         </StackPanel>
 
@@ -861,40 +865,40 @@
                         <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     >
                             <!-- 4. Browser Mengambang (Di sebelah kanan Logo TAMANOTCH) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBrowserWindowOpen}" Margin="6,0,2,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBrowserWindowOpen}" Margin="6,0,2,0" Cursor="Hand"
                                     ToolTip="Buka Browser Mengambang (YouTube, Streaming Film, Web Bebas)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenFloatingBrowserCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryBrowserIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryBrowserIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 4b. Cuaca & Gempa Bumi BMKG (Komponen ke-7) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBmkgWindowOpen}" Margin="4,0,2,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBmkgWindowOpen}" Margin="4,0,2,0" Cursor="Hand"
                                     Visibility="{Binding EnableBmkg, Converter={StaticResource BoolToVis}}"
                                     ToolTip="{Binding BmkgNotchTooltip}">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenBmkgCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryBmkgIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryBmkgIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
                             <!-- 5. To-Do List Lengkap (Di Bagian Paling Sebelah Kanan: Quick Complete, Badge Jumlah, & Live Ticker) -->
                             <!-- 5b. Tombol Ikon To-Do List Saja (Muncul saat To-Do List dalam Mode Pelebaran / Pelepasan) -->
-                            <Border Width="42" Height="42" Style="{StaticResource NotchIconBadgeStyle}" Tag="True" Margin="6,0,2,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="True" Margin="6,0,2,0" Cursor="Hand"
                                     Visibility="{Binding IsTodoDetachedWindowVisible, Converter={StaticResource BoolToVis}}"
                                     ToolTip="To-Do List sedang dibuka (Klik untuk satukan kembali ke notch utama)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding AttachTodoCommand}"/>
                                 </Border.InputBindings>
                                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryTodoIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
+                                    <Path Data="{DynamicResource LuxuryTodoIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
                                           Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
@@ -1163,7 +1167,7 @@
                                         Command="{Binding OpenUpdateCommand}" 
                                         Visibility="{Binding HasAvailableUpdate, Converter={StaticResource BoolToVis}}" 
                                         ToolTip="Versi baru tersedia! Klik untuk memperbarui TAMANOTCH" 
-                                        Background="{DynamicResource ThemeSurfaceRaised}" Padding="6,3" Margin="0,0,3,0">
+                                        Padding="6,3" Margin="0,0,3,0">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#x2728;" FontSize="10" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding VersionButtonText}" 
@@ -1171,27 +1175,25 @@
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding ToggleVocalRemoverCommand}"
-                                        ToolTip="{Binding VocalRemoverTooltip}" Padding="6,3" Margin="0,0,3,0">
+                                        ToolTip="{Binding VocalRemoverTooltip}" Tag="{Binding IsVocalRemoverEnabled}" Padding="5,3" Margin="0,0,3,0">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="&#x1F3A4;" FontSize="10" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                                        <icons:IconPath Kind="Microphone" Width="13" Height="13" Margin="0,0,3,0"/>
                                         <TextBlock Text="Karaoke" FontSize="11" Foreground="{DynamicResource ThemeTextBody}" VerticalAlignment="Center"/>
-                                        <Ellipse Width="6" Height="6" Fill="#30D158" Margin="4,0,0,0" VerticalAlignment="Center"
-                                                 Visibility="{Binding IsVocalRemoverEnabled, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenYouTubeMusicCommand}" 
-                                        ToolTip="Buka Pemutar YouTube Music" Width="26" Height="26" Padding="0" Margin="0,0,3,0">
+                                        ToolTip="Buka Pemutar YouTube Music" Width="24" Height="24" Padding="0" Margin="0,0,3,0">
                                     <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <Ellipse Fill="#FF0033" Width="14" Height="14"/>
                                         <Path Data="M 0,0 L 5.5,3.5 L 0,7 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
                                     </Grid>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}" 
-                                        ToolTip="Buka Pemutar Spotify" Width="26" Height="26" Padding="0" Margin="0,0,3,0">
+                                        ToolTip="Buka Pemutar Spotify" Width="24" Height="24" Padding="0" Margin="0,0,3,0">
                                     <Path Data="{StaticResource SpotifyIconGeometry}" Fill="#1DB954" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                 </Button>
 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenJellyfinCommand}" 
-                                        ToolTip="Buka Pemutar Jellyfin (myFlix)" Width="26" Height="26" Padding="0" Margin="0,0,3,0">
+                                        ToolTip="Buka Pemutar Jellyfin (myFlix)" Width="24" Height="24" Padding="0" Margin="0,0,3,0">
                                     <Path Data="{StaticResource JellyfinIconGeometry}" Fill="{StaticResource JellyfinBrush}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding SetModeCommand}" CommandParameter="Compact" Content="{icons:Icon Dock}" ToolTip="Menyatu kembali dengan notch utama" Padding="7,3" Margin="0"/>
@@ -1209,7 +1211,7 @@
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
                                             Visibility="{Binding HasTrack, Converter={StaticResource InverseBoolToVis}}">
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenYouTubeMusicCommand}"
-                                            ToolTip="Buka Pemutar YouTube Music" Background="{DynamicResource ThemeSurface}" BorderBrush="#4A2534" BorderThickness="1.2"
+                                            ToolTip="Buka Pemutar YouTube Music"
                                             Width="38" Height="38" Padding="0" Margin="0,0,8,0" Cursor="Hand">
                                         <Grid Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Ellipse Fill="#FF0033" Width="20" Height="20"/>
@@ -1217,12 +1219,12 @@
                                         </Grid>
                                     </Button>
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}"
-                                            ToolTip="Buka Pemutar Spotify" Background="{DynamicResource ThemeSurface}" BorderBrush="#254A32" BorderThickness="1.2"
+                                            ToolTip="Buka Pemutar Spotify"
                                             Width="38" Height="38" Padding="0" Cursor="Hand">
                                         <Path Data="{StaticResource SpotifyIconGeometry}" Fill="#1DB954" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                     </Button>
 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenJellyfinCommand}"
-                                            ToolTip="Buka Pemutar Jellyfin (myFlix)" Background="{DynamicResource ThemeSurface}" BorderBrush="#3A2F5C" BorderThickness="1.2"
+                                            ToolTip="Buka Pemutar Jellyfin (myFlix)"
                                             Width="38" Height="38" Padding="0" Cursor="Hand">
                                         <Path Data="{StaticResource JellyfinIconGeometry}" Fill="{StaticResource JellyfinBrush}" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                     </Button>
@@ -1491,8 +1493,9 @@
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                 <!-- Tombol Pin & Pengaturan saat mode Hanya To-Do (Music disembunyikan) -->
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding TogglePinCommand}" ToolTip="Pin agar tetap terbuka"
+                                        Tag="{Binding IsPinned}"
                                         Visibility="{Binding ShowMusicSection, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,4,0">
-                                    <icons:IconPath Kind="Pin" Width="12" Height="12"/>
+                                    <icons:IconPath Kind="Pin" Width="14" Height="14"/>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding ToggleComponentsMenuCommand}" ToolTip="Kelola komponen notch"
                                         Visibility="{Binding ShowMusicSection, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,4,0">
@@ -2594,7 +2597,7 @@
                         <!-- Selesai Button -->
                         <Button Grid.Column="2" Command="{Binding CompleteTodoNotificationCommand}"
                                 Style="{StaticResource SmallPillButton}" Content="Selesai" ToolTip="Tandai tugas selesai"
-                                Background="{DynamicResource ThemeSurfaceRaised}" Foreground="#4CD964" BorderBrush="#2A5C32"
+                                Foreground="#4CD964"
                                 Height="24" Padding="8,0" Margin="0,0,6,0" VerticalAlignment="Center"/>
 
                         <!-- Dismiss button -->
@@ -2657,7 +2660,7 @@
                         <!-- Aksi utama (Sudah bergerak / Sudah minum) -->
                         <Button Grid.Column="2" Command="{Binding WellnessPrimaryActionCommand}"
                                 Style="{StaticResource SmallPillButton}" Content="{Binding ActiveWellnessNotification.PrimaryActionText}"
-                                Background="{DynamicResource ThemeSurfaceRaised}" Foreground="#4CD964" BorderBrush="#2A5C32"
+                                Foreground="#4CD964"
                                 Height="24" Padding="8,0" Margin="0,0,6,0" VerticalAlignment="Center"/>
 
                         <!-- Tunda 10 menit -->
@@ -2704,7 +2707,7 @@
                         <!-- Lihat Detail Button -->
                         <Button Grid.Column="2" Command="{Binding OpenBmkgNotificationDetailCommand}"
                                 Style="{StaticResource SmallPillButton}" Content="Lihat Detail" ToolTip="Buka detail gempa &amp; peta guncangan (Shakemap) BMKG"
-                                Background="{DynamicResource ThemeSurfaceRaised}" Foreground="#FFB74D" BorderBrush="#5C3448"
+                                Foreground="#FFB74D"
                                 Height="24" Padding="8,0" Margin="0,0,6,0" VerticalAlignment="Center"/>
 
                         <!-- Dismiss button -->

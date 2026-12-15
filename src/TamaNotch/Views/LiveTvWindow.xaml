@@ -242,8 +242,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Width="26" Height="26" CornerRadius="7" Margin="0,0,7,0"
-                                Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1" Cursor="SizeAll"
+                        <Border Grid.Column="0" Width="20" Height="26" Margin="0,0,6,0"
+                                Background="Transparent" Cursor="SizeAll"
                                 ToolTip="Tahan dan geser untuk memindahkan Mini TV">
                             <Path Data="{DynamicResource LuxuryLiveTvIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
                                   Width="13" Height="13" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -271,17 +271,17 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Command="{Binding PreviousLiveTvChannelCommand}" Content="⏮" ToolTip="Saluran Sebelumnya"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Command="{Binding ToggleLiveTvPlayPauseCommand}" ToolTip="Putar / Jeda">
+                            <Button Style="{DynamicResource MiniIconButton}" Command="{Binding PreviousLiveTvChannelCommand}" Content="{icons:Icon SkipPrevious}" ToolTip="Saluran Sebelumnya"/>
+                            <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ToggleLiveTvPlayPauseCommand}" ToolTip="Putar / Jeda">
                                 <Grid>
-                                    <icons:IconPath Kind="ChevronRight" Width="12" Height="12" Visibility="{Binding IsLiveTvPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                                    <TextBlock Text="⏸" FontSize="9.5" Visibility="{Binding IsLiveTvPlaying, Converter={StaticResource BoolToVis}}"/>
+                                    <icons:IconPath Kind="Play" Width="14" Height="14" Visibility="{Binding IsLiveTvPlaying, Converter={StaticResource InverseBoolToVis}}"/>
+                                    <icons:IconPath Kind="Pause" Width="14" Height="14" Visibility="{Binding IsLiveTvPlaying, Converter={StaticResource BoolToVis}}"/>
                                 </Grid>
                             </Button>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Command="{Binding NextLiveTvChannelCommand}" Content="⏭" ToolTip="Saluran Berikutnya"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Command="{Binding CycleLiveTvSourceCommand}" Content="{icons:Icon Refresh}" ToolTip="Ganti Sumber Stream Cadangan"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Command="{Binding ExpandLiveTvWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Jendela Live TV"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="26" MinWidth="26" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Tutup Live TV"/>
+                            <Button Style="{DynamicResource MiniIconButton}" Command="{Binding NextLiveTvChannelCommand}" Content="{icons:Icon SkipNext}" ToolTip="Saluran Berikutnya"/>
+                            <Button Style="{DynamicResource MiniIconButton}" Command="{Binding CycleLiveTvSourceCommand}" Content="{icons:Icon Refresh}" ToolTip="Ganti Sumber Stream Cadangan"/>
+                            <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ExpandLiveTvWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Jendela Live TV"/>
+                            <Button Style="{DynamicResource MiniIconButton}" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Tutup Live TV"/>
                         </StackPanel>
                     </Grid>
 
@@ -293,7 +293,7 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1" Margin="0,0,9,0" VerticalAlignment="Center" Cursor="SizeAll" ToolTip="Geser jendela Live TV">
+                            <Border Width="30" Height="30" CornerRadius="8" Background="Transparent" Margin="0,0,9,0" VerticalAlignment="Center" Cursor="SizeAll" ToolTip="Geser jendela Live TV">
                                 <Path Data="{DynamicResource LuxuryLiveTvIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
                                       Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
@@ -339,15 +339,15 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="PinTopmostButton" Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Click="PinTopmostButton_Click"
+                            <Button x:Name="PinTopmostButton" Style="{DynamicResource WindowControlButton}" Click="PinTopmostButton_Click"
                                     Content="{icons:Icon Pin}" ToolTip="Selalu di Atas (Always on Top)"/>
-                            <Button x:Name="CinemaModeButton" Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Click="CinemaModeButton_Click"
+                            <Button x:Name="CinemaModeButton" Style="{DynamicResource WindowControlButton}" Click="CinemaModeButton_Click"
                                     Content="{icons:Icon Fullscreen}" ToolTip="Mode Bioskop (Sembunyikan/Tampilkan Daftar Saluran)"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding ToggleAddCustomLiveTvCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding ToggleAddCustomLiveTvCommand}"
                                     Content="+ URL" ToolTip="Tambah URL Stream TV Custom (.m3u8 / YouTube Live)"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Command="{Binding MinimizeLiveTvWindowCommand}"
+                            <Button Style="{DynamicResource WindowControlButton}" Command="{Binding MinimizeLiveTvWindowCommand}"
                                     Content="📺 PiP" ToolTip="Perkecil ke Mode Mini Picture-in-Picture (PiP)"/>
-                            <Button Style="{DynamicResource WindowControlButton}" Height="30" MinWidth="30" Click="CloseButton_Click"
+                            <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click"
                                     Content="{icons:Icon Close}" ToolTip="Tutup Jendela Live TV"/>
                         </StackPanel>
                     </Grid>
@@ -647,16 +647,14 @@
                                                 <Style TargetType="Border">
                                                     <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
-                                                            <Setter Property="Background" Value="#30D158"/>
-                                                        </DataTrigger>
+
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
                                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <icons:IconPath Kind="ChevronRight" Width="12" Height="12" Fill="{DynamicResource ThemeTextBody}" Margin="1,0,0,0"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                                                <icons:IconPath Kind="Tv" Width="12" Height="12" Fill="#000000"
+                                                <icons:IconPath Kind="Tv" Width="12" Height="12" Fill="#00BB77"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}}"/>
                                             </Grid>
                                         </Border>

@@ -51,7 +51,7 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1" Margin="0,0,8,0" VerticalAlignment="Center">
+                <Border Width="28" Height="28" CornerRadius="8" Background="Transparent" Margin="0,0,8,0" VerticalAlignment="Center">
                     <Path Data="{DynamicResource ClaudeUsageIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}" Width="15" Height="15" Stretch="Uniform"
                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
@@ -62,10 +62,10 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Command="{Binding RefreshClaudeUsageCommand}"
+                <Button Style="{DynamicResource WindowControlButton}" Command="{Binding RefreshClaudeUsageCommand}"
                         Content="{icons:Icon Refresh}" ToolTip="Segarkan sekarang" Margin="0,0,3,0"
                         Visibility="{Binding EnableClaudeUsage, Converter={StaticResource BoolToVis}}"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Click="CloseButton_Click"
+                <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click"
                         Content="{icons:Icon Close}" ToolTip="Sembunyikan jendela"/>
             </StackPanel>
         </Grid>

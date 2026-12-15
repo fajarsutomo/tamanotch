@@ -37,8 +37,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <Border Width="34" Height="34" CornerRadius="9" Margin="0,0,8,0"
-                            Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1">
+                    <Border Width="20" Height="34" Margin="0,0,8,0">
                         <icons:IconPath Kind="StickyNote" Width="16" Height="16" Fill="{DynamicResource MetallicSilverBrush}"
                                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -57,9 +56,9 @@
                     </Border>
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ExpandNotesWindowCommand}"
-                                Content="{icons:Icon ChevronDown}" ToolTip="Perluas sticky note" Margin="0,0,3,0"/>
-                        <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Click="CompactClose_Click"
+                        <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ExpandNotesWindowCommand}"
+                                Content="{icons:Icon ChevronDown}" ToolTip="Perluas sticky note"/>
+                        <Button Style="{DynamicResource MiniIconButton}" Click="CompactClose_Click"
                                 Content="{icons:Icon Close}" ToolTip="Tutup (kembali ke island)"/>
                     </StackPanel>
                 </Grid>

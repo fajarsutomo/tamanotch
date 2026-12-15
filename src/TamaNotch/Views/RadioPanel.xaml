@@ -111,8 +111,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Icon Badge -->
-            <Border Grid.Column="0" Width="34" Height="34" CornerRadius="9" Margin="0,0,8,0"
-                    Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1">
+            <Border Grid.Column="0" Width="20" Height="34" Margin="0,0,8,0">
                 <Path Data="{DynamicResource LuxuryRadioIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
                       Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
@@ -153,16 +152,16 @@
 
             <!-- Quick Controls -->
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ToggleRadioPlayPauseCommand}"
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ToggleRadioPlayPauseCommand}"
                         ToolTip="Putar / Hentikan Radio">
                     <Grid>
-                        <icons:IconPath Kind="ChevronRight" Width="12" Height="12" Visibility="{Binding IsRadioPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                        <TextBlock Text="⏸" FontSize="10" Visibility="{Binding IsRadioPlaying, Converter={StaticResource BoolToVis}}"/>
+                        <icons:IconPath Kind="Play" Width="14" Height="14" Visibility="{Binding IsRadioPlaying, Converter={StaticResource InverseBoolToVis}}"/>
+                        <icons:IconPath Kind="Pause" Width="14" Height="14" Visibility="{Binding IsRadioPlaying, Converter={StaticResource BoolToVis}}"/>
                     </Grid>
                 </Button>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding NextRadioStationCommand}" Content="⏭" ToolTip="Stasiun Berikutnya"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Command="{Binding ExpandRadioWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Radio Online"/>
-                <Button Style="{DynamicResource WindowControlButton}" Height="34" MinWidth="34" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Radio"/>
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding NextRadioStationCommand}" Content="{icons:Icon SkipNext}" ToolTip="Stasiun Berikutnya"/>
+                <Button Style="{DynamicResource MiniIconButton}" Command="{Binding ExpandRadioWindowCommand}" Content="{icons:Icon ChevronDown}" ToolTip="Perluas Radio Online"/>
+                <Button Style="{DynamicResource MiniIconButton}" Click="CloseButton_Click" Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Radio"/>
             </StackPanel>
         </Grid>
 
@@ -188,7 +187,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeSurface}" BorderBrush="#38FFFFFF" BorderThickness="1" Margin="0,0,8,0" VerticalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="8" Background="Transparent" Margin="0,0,8,0" VerticalAlignment="Center">
                         <Path Data="{DynamicResource LuxuryRadioIconGeometry}" Fill="{DynamicResource MetallicSilverBrush}"
                               Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -234,11 +233,11 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Command="{Binding ToggleAddCustomRadioCommand}"
+                    <Button Style="{DynamicResource WindowControlButton}" Command="{Binding ToggleAddCustomRadioCommand}"
                             Content="+ URL" ToolTip="Tambah URL Stream Radio Custom" Margin="0,0,3,0"/>
-                    <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Command="{Binding MinimizeRadioWindowCommand}"
+                    <Button Style="{DynamicResource WindowControlButton}" Command="{Binding MinimizeRadioWindowCommand}"
                             Content="{icons:Icon ChevronUp}" ToolTip="Perkecil ke Mini Player" Margin="0,0,3,0"/>
-                    <Button Style="{DynamicResource WindowControlButton}" Height="28" MinWidth="28" Click="CloseButton_Click"
+                    <Button Style="{DynamicResource WindowControlButton}" Click="CloseButton_Click"
                             Content="{icons:Icon Close}" ToolTip="Sembunyikan Jendela Radio (Siaran tetap berjalan di latar belakang)"/>
                 </StackPanel>
             </Grid>
@@ -467,16 +466,14 @@
                                                 <Style TargetType="Border">
                                                     <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
-                                                            <Setter Property="Background" Value="#30D158"/>
-                                                        </DataTrigger>
+
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
                                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <icons:IconPath Kind="ChevronRight" Width="12" Height="12" Fill="{DynamicResource ThemeTextBody}" Margin="1,0,0,0"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                                                <icons:IconPath Kind="MusicNote" Width="12" Height="12" Fill="#000000"
+                                                <icons:IconPath Kind="MusicNote" Width="12" Height="12" Fill="#00BB77"
                                                            Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}}"/>
                                             </Grid>
                                         </Border>

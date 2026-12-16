@@ -555,6 +555,66 @@ public class ClaudeUsageTests
         Assert.Equal(3, messages.Count);
     }
 
+    private static ClaudeUsageSnapshot WeeklySnapshot(double week, DateTimeOffset? weekReset)
+        => new("pro",
+            new[] { new ClaudeUsageWindow("seven_day", "Mingguan (7 hari)", week, weekReset, ClaudeUsageService.WeeklyPeriod) },
+            Array.Empty<ClaudeUsageShare>(), DateTime.Now);
+
+    [Fact]
+    public void Alerts_IgnoreSmallResetDriftAndMissingReset()
+    {
+        var settings = new ViewModelTestFactory.MemorySettings();
+        settings.CurrentSettings.EnableClaudeUsage = true;
+        var stub = new ViewModelTestFactory.StubClaudeUsage { Status = ClaudeUsageStatus.Ok };
+        var vm = ViewModelTestFactory.CreateMain(settings, claudeUsage: stub);
+        var count = 0;
+        vm.RequestShowTrayNotification += (t, b) => count++;
+        var reset = DateTimeOffset.Now.AddDays(3);
+
+        stub.Current = WeeklySnapshot(80, reset);
+        stub.Raise();
+        Assert.Equal(1, count);
+
+        // Jendela mingguan bergulir: waktu reset bergeser tiap jam selama berhari-hari, tetap satu periode.
+        for (var hour = 1; hour <= 96; hour++)
+        {
+            stub.Current = WeeklySnapshot(80, reset.AddHours(hour));
+            stub.Raise();
+        }
+        Assert.Equal(1, count);
+
+        stub.Current = WeeklySnapshot(80, null);                 // server sesekali tanpa waktu reset
+        stub.Raise();
+        stub.Current = WeeklySnapshot(80, reset.AddHours(96));
+        stub.Raise();
+        Assert.Equal(1, count);
+
+        stub.Current = WeeklySnapshot(80, reset.AddHours(96).AddDays(7));   // reset sungguhan
+        stub.Raise();
+        Assert.Equal(2, count);
+    }
+
+    [Fact]
+    public void Alerts_AreNotRepeated_AfterRestart()
+    {
+        var settings = new ViewModelTestFactory.MemorySettings();
+        settings.CurrentSettings.EnableClaudeUsage = true;
+        var reset = DateTimeOffset.Now.AddDays(3);
+        var count = 0;
+
+        var stub = new ViewModelTestFactory.StubClaudeUsage { Status = ClaudeUsageStatus.Ok, Current = WeeklySnapshot(80, reset) };
+        var vm = ViewModelTestFactory.CreateMain(settings, claudeUsage: stub);
+        vm.RequestShowTrayNotification += (t, b) => count++;
+        stub.Raise();
+        Assert.Equal(1, count);
+
+        var stub2 = new ViewModelTestFactory.StubClaudeUsage { Status = ClaudeUsageStatus.Ok, Current = WeeklySnapshot(80, reset) };
+        var vm2 = ViewModelTestFactory.CreateMain(settings, claudeUsage: stub2);
+        vm2.RequestShowTrayNotification += (t, b) => count++;
+        stub2.Raise();
+        Assert.Equal(1, count);
+    }
+
     [Fact]
     public void Alerts_AreSilent_WhenDisabledInSettings()
     {

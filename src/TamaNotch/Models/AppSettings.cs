@@ -222,6 +222,8 @@ public class AppSettings
     public bool ShowClaudeUsageInIsland { get; set; } = true;
     /// <summary>Notifikasi tray saat kuota naik ke tingkat peringatan atau kritis.</summary>
     public bool NotifyClaudeUsage { get; set; } = true;
+    /// <summary>Notifikasi kuota terakhir per jendela (five_hour, seven_day, ...), disimpan agar tidak berulang setelah restart.</summary>
+    public Dictionary<string, ClaudeUsageAlertMark> ClaudeUsageAlerts { get; set; } = new();
 
     public bool IsMusicWindowOpen { get; set; } = false;
     public double MusicWindowLeft { get; set; } = -1;
@@ -290,4 +292,14 @@ public class AppSettings
     public bool BmkgNotifyExtremeWeather { get; set; } = true;
     public string LastNotifiedEarthquakeId { get; set; } = string.Empty;
     public string LastNotifiedWeatherAlertId { get; set; } = string.Empty;
+}
+
+/// <summary>Tingkat notifikasi kuota Claude yang sudah dikirim dan waktu reset periode saat itu.</summary>
+public class ClaudeUsageAlertMark
+{
+    /// <summary>Nilai <c>ClaudeUsageLevel</c> (1 = peringatan, 2 = kritis).</summary>
+    public int Level { get; set; }
+    /// <summary>Waktu reset terakhir yang terlihat; diikuti terus agar pergeseran kecil dari server tidak dianggap periode baru.</summary>
+    public DateTimeOffset? ResetsAt { get; set; }
+    public DateTimeOffset AlertedAt { get; set; }
 }

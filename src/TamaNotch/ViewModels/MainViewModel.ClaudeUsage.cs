@@ -101,8 +101,6 @@ public partial class MainViewModel
 
     private static readonly TimeSpan ClaudeBadgeMaxAge = TimeSpan.FromMinutes(30);
 
-    private readonly Dictionary<string, (ClaudeUsageLevel Level, long ResetKey)> _claudeAlerted = new();
-
     private ClaudeUsageWindow? ClaudeWindow(string key)
         => _claudeUsageService.Current?.Windows.FirstOrDefault(w => w.Key == key);
 
@@ -143,26 +141,56 @@ public partial class MainViewModel
     /// <summary>
     /// Kirim notifikasi tray bila sebuah kuota naik ke tingkat peringatan atau kritis. Satu kali per tingkat per
     /// periode reset, sehingga tidak berulang tiap penyegaran dan muncul lagi setelah kuota di-reset.
+    /// Waktu reset dari server bisa bergeser sedikit (jendela mingguan bergulir) atau sesekali kosong; hanya
+    /// lompatan minimal separuh periode yang dianggap periode baru. Catatan disimpan di settings agar restart
+    /// aplikasi tidak memunculkan notifikasi yang sama lagi.
     /// </summary>
     public void CheckClaudeUsageAlerts()
     {
         if (!EnableClaudeUsage || !Settings.NotifyClaudeUsage || _claudeUsageService.Current is not { } snapshot) return;
 
         var now = DateTimeOffset.Now;
+        var marks = Settings.ClaudeUsageAlerts ??= new();
+        var changed = false;
         foreach (var w in snapshot.Windows)
         {
             var level = Services.ClaudeUsage.ClaudeUsageService.Classify(w.Percent, w.ElapsedFraction(now));
             if (level == ClaudeUsageLevel.Normal) continue;
 
-            var resetKey = w.ResetsAt is { } r ? r.ToUnixTimeSeconds() / 60 : 0;
-            if (_claudeAlerted.TryGetValue(w.Key, out var last) && last.ResetKey == resetKey && last.Level >= level) continue;
+            if (marks.TryGetValue(w.Key, out var last) && IsSameClaudePeriod(last, w, now))
+            {
+                // Ikuti pergeseran kecil waktu reset agar tidak menumpuk menjadi "periode baru" palsu.
+                if (w.ResetsAt is { } shifted && last.ResetsAt != shifted)
+                {
+                    last.ResetsAt = shifted;
+                    changed = true;
+                }
 
-            _claudeAlerted[w.Key] = (level, resetKey);
+                if (last.Level >= (int)level) continue;
+            }
+
+            marks[w.Key] = new Models.ClaudeUsageAlertMark
+            {
+                Level = (int)level,
+                ResetsAt = w.ResetsAt ?? last?.ResetsAt,
+                AlertedAt = now
+            };
+            changed = true;
             var severity = level == ClaudeUsageLevel.Critical ? "hampir habis" : "mulai tinggi";
             RequestShowTrayNotification?.Invoke(
                 "Kuota Claude " + severity,
                 $"{w.Label}: {Math.Round(w.Percent):0}% terpakai. {ClaudeUsageFormat.Reset(w.ResetsAt, now)}.");
         }
+
+        if (changed) _settingsService.Save();
+    }
+
+    /// <summary>Masih periode yang sama dengan notifikasi terakhir? Waktu reset kosong dianggap tidak berubah.</summary>
+    private static bool IsSameClaudePeriod(Models.ClaudeUsageAlertMark last, Services.ClaudeUsage.ClaudeUsageWindow w, DateTimeOffset now)
+    {
+        var lastReset = last.ResetsAt ?? last.AlertedAt + w.Period;
+        if (w.ResetsAt is not { } reset) return now < lastReset;
+        return (reset - lastReset).Duration() < w.Period / 2;
     }
 
     public bool IsClaudeUsageDisabled => !EnableClaudeUsage;

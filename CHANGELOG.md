@@ -11,6 +11,13 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.11.1] - 2026-12-16
+
+### Diperbaiki
+- **Notifikasi kuota Claude tidak lagi berulang hampir tiap jam.** Waktu reset jendela mingguan dari server bisa bergeser sedikit tiap kali diambil, dan setiap pergeseran dianggap periode baru sehingga notifikasi "Kuota Claude mulai tinggi" muncul lagi. Kini hanya lompatan minimal separuh periode (2,5 jam untuk sesi, 3,5 hari untuk mingguan) yang dianggap reset; pergeseran kecil diikuti, dan waktu reset yang sesekali kosong dianggap tidak berubah.
+- Catatan notifikasi kuota Claude yang sudah terkirim kini disimpan di pengaturan, jadi membuka ulang TAMANOTCH tidak memunculkan notifikasi yang sama lagi.
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.11.1.
+
 ## [1.11.0] - 2026-12-15
 
 ### Diubah

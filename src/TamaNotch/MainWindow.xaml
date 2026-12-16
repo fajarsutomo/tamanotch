@@ -686,10 +686,10 @@
                                         <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource MetallicIconBadgeBgBrush}" BorderBrush="{DynamicResource MetallicIconBadgeBorderBrush}" BorderThickness="1">
                                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <!-- Play icon (when paused) -->
-                                                <Path Data="M 0 0 L 10 6 L 0 12 Z" Fill="{DynamicResource MetallicSilverBrush}" Margin="2,0,0,0"
+                                                <Path Data="{DynamicResource PlayIconGeometry}" Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource MetallicSilverBrush}" Margin="2,0,0,0"
                                                       Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}, FallbackValue=Visible, TargetNullValue=Visible}"/>
                                                 <!-- Pause icon (when playing) -->
-                                                <Path Data="M 0 0 H 3 V 11 H 0 Z M 5.5 0 H 8.5 V 11 H 5.5 Z" Fill="{DynamicResource MetallicSilverBrush}"
+                                                <Path Data="{DynamicResource PauseIconGeometry}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource MetallicSilverBrush}"
                                                       Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
                                             </Grid>
                                         </Border>
@@ -700,7 +700,7 @@
                                             ToolTip="Buka Pemutar YouTube Music" Width="24" Height="24" Padding="0" Margin="0,0,3,0" VerticalAlignment="Center">
                                         <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Ellipse Fill="#FF0033" Width="14" Height="14"/>
-                                            <Path Data="M 0,0 L 5.5,3.5 L 0,7 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
+                                            <Path Data="{DynamicResource PlayIconGeometry}" Width="7" Height="7" Stretch="Uniform" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
                                         </Grid>
                                     </Button>
 
@@ -723,9 +723,9 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding CloseMusicWindowCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource LuxuryMusicNoteGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
@@ -736,9 +736,9 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenRadioCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource LuxuryRadioIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
@@ -749,9 +749,9 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenLiveTvCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource LuxuryLiveTvIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
@@ -762,24 +762,32 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenQuranCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource QuranIconGeometry}"
-                                          Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path Data="{DynamicResource QuranIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
-                            <!-- 2d. Pemakaian Claude (kuota sesi 5 jam / mingguan) -->
-                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding EnableClaudeUsage}" Margin="0,0,6,0" Cursor="Hand"
-                                    Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
+                            <!-- 2d. Pemakaian Claude (kuota sesi 5 jam / mingguan). Disembunyikan selama pill kuota di baris bawah
+                                 tampil (fitur aktif dan ada data); tetap ada sebagai jalan masuk saat fitur mati atau belum ada data. -->
+                            <Border Width="26" Height="26" Tag="{Binding EnableClaudeUsage}" Margin="0,0,6,0" Cursor="Hand"
                                     ToolTip="Pemakaian Claude (kuota 5 jam / 7 hari)">
+                                <Border.Style>
+                                    <Style TargetType="Border" BasedOn="{StaticResource NotchIconBadgeStyle}">
+                                        <Setter Property="Visibility" Value="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ShowClaudeUsageBadge}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenClaudeUsageCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource ClaudeUsageIconGeometry}"
-                                          Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path Data="{DynamicResource ClaudeUsageIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
@@ -790,7 +798,7 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenNotesCommand}"/>
                                 </Border.InputBindings>
-                                <icons:IconPath Kind="StickyNote" Width="18" Height="18" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="{DynamicResource NotesIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}" MaxWidth="12.75" MaxHeight="12.75" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/></Grid>
                             </Border>
 
                             <!-- 2f. Monitor sistem (CPU, memori, disk, jaringan, GPU) - panel di island -->
@@ -800,7 +808,7 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenMonitorCommand}"/>
                                 </Border.InputBindings>
-                                <icons:IconPath Kind="Memory" Width="18" Height="18" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="{DynamicResource MonitorIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}" MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/></Grid>
                             </Border>
                         </StackPanel>
 
@@ -865,29 +873,19 @@
                         <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="{Binding ShowComponentIcons, Converter={StaticResource BoolToVis}}"
                                     >
                             <!-- 4. Browser Mengambang (Di sebelah kanan Logo TAMANOTCH) -->
-                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBrowserWindowOpen}" Margin="6,0,2,0" Cursor="Hand"
+                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBrowserWindowOpen}" Margin="0" Cursor="Hand"
                                     ToolTip="Buka Browser Mengambang (YouTube, Streaming Film, Web Bebas)">
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding OpenFloatingBrowserCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource LuxuryBrowserIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
-                            <!-- 4b. Cuaca & Gempa Bumi BMKG (Komponen ke-7) -->
-                            <Border Width="26" Height="26" Style="{StaticResource NotchIconBadgeStyle}" Tag="{Binding IsBmkgWindowOpen}" Margin="4,0,2,0" Cursor="Hand"
-                                    Visibility="{Binding EnableBmkg, Converter={StaticResource BoolToVis}}"
-                                    ToolTip="{Binding BmkgNotchTooltip}">
-                                <Border.InputBindings>
-                                    <MouseBinding MouseAction="LeftClick" Command="{Binding OpenBmkgCommand}"/>
-                                </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Path Data="{DynamicResource LuxuryBmkgIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Grid>
-                            </Border>
+                            <!-- 4b. BMKG tidak punya ikon di baris atas: pill cuaca di baris bawah (ShowHoverWeatherPill) tampil
+                                 pada kondisi yang sama dan membuka jendela BMKG saat diklik. -->
 
                             <!-- 5. To-Do List Lengkap (Di Bagian Paling Sebelah Kanan: Quick Complete, Badge Jumlah, & Live Ticker) -->
                             <!-- 5b. Tombol Ikon To-Do List Saja (Muncul saat To-Do List dalam Mode Pelebaran / Pelepasan) -->
@@ -897,9 +895,9 @@
                                 <Border.InputBindings>
                                     <MouseBinding MouseAction="LeftClick" Command="{Binding AttachTodoCommand}"/>
                                 </Border.InputBindings>
-                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{DynamicResource LuxuryTodoIconGeometry}" Fill="{Binding (TextElement.Foreground), RelativeSource={RelativeSource Self}}"
-                                          Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          MaxWidth="17" MaxHeight="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </Grid>
                             </Border>
 
@@ -1185,7 +1183,7 @@
                                         ToolTip="Buka Pemutar YouTube Music" Width="24" Height="24" Padding="0" Margin="0,0,3,0">
                                     <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <Ellipse Fill="#FF0033" Width="14" Height="14"/>
-                                        <Path Data="M 0,0 L 5.5,3.5 L 0,7 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
+                                        <Path Data="{DynamicResource PlayIconGeometry}" Width="7" Height="7" Stretch="Uniform" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
                                     </Grid>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}" 
@@ -1215,7 +1213,7 @@
                                             Width="38" Height="38" Padding="0" Margin="0,0,8,0" Cursor="Hand">
                                         <Grid Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Ellipse Fill="#FF0033" Width="20" Height="20"/>
-                                            <Path Data="M 0,0 L 7.5,5 L 0,10 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1.5,0,0,0"/>
+                                            <Path Data="{DynamicResource PlayIconGeometry}" Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1.5,0,0,0"/>
                                         </Grid>
                                     </Button>
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}"
@@ -1284,23 +1282,23 @@
                             <!-- Tengah: Media Controls (Previous, Play/Pause, Next) -->
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Button Style="{StaticResource ControlButtonStyle}" Command="{Binding PreviousCommand}" Width="30" Height="30" Padding="0" ToolTip="Sebelumnya">
-                                    <Path Data="M 0 0 H 2.5 V 12 H 0 Z M 11 0 L 3 6 L 11 12 Z" Fill="{DynamicResource ThemeTextBody}" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Path Data="{DynamicResource SkipPreviousIconGeometry}" Fill="{DynamicResource ThemeTextBody}" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Button>
                                 <Button Style="{StaticResource ControlButtonStyle}" Command="{Binding TogglePlayPauseCommand}" 
                                         Width="36" Height="36" Margin="6,0" Padding="0" ToolTip="Putar / Jeda">
                                     <Border Width="34" Height="34" CornerRadius="17" Background="#FFFFFF">
                                         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <!-- Play icon (triangle) -->
-                                            <Path Data="M 0 0 L 11 7 L 0 14 Z" Fill="#000000" Margin="2,0,0,0"
+                                            <Path Data="{DynamicResource PlayIconGeometry}" Width="14" Height="14" Stretch="Uniform" Fill="#000000" Margin="2,0,0,0"
                                                   Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}, FallbackValue=Visible, TargetNullValue=Visible}"/>
                                             <!-- Pause icon (two bars) -->
-                                            <Path Data="M 0 0 H 3.5 V 12 H 0 Z M 6 0 H 9.5 V 12 H 6 Z" Fill="#000000"
+                                            <Path Data="{DynamicResource PauseIconGeometry}" Width="12" Height="12" Stretch="Uniform" Fill="#000000"
                                                   Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
                                         </Grid>
                                     </Border>
                                 </Button>
                                 <Button Style="{StaticResource ControlButtonStyle}" Command="{Binding NextCommand}" Width="30" Height="30" Padding="0" ToolTip="Berikutnya">
-                                    <Path Data="M 0 0 L 8 6 L 0 12 Z M 8.5 0 H 11 V 12 H 8.5 Z" Fill="{DynamicResource ThemeTextBody}" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Path Data="{DynamicResource SkipNextIconGeometry}" Fill="{DynamicResource ThemeTextBody}" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Button>
                             </StackPanel>
 
@@ -1674,7 +1672,7 @@
                                     Background="{DynamicResource ThemeSurface}" BorderBrush="#FFAA00" BorderThickness="1" CornerRadius="6"
                                     Padding="8,2" Margin="0,0,0,6" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                    <Path Data="{DynamicResource ClockIconGeometry}"
                                           Width="11" Height="11" Stretch="Uniform" Fill="#FFAA00" Margin="0,0,4,0" VerticalAlignment="Center"/>
                                     <TextBlock Text="Target: " Foreground="#FFAA00" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     <TextBlock Text="{Binding NewTodoDueDateText}" Foreground="#FFD080" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
@@ -1761,7 +1759,7 @@
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                                         BorderThickness="1.5" CornerRadius="8">
-                                                    <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                    <Path Data="{DynamicResource ClockIconGeometry}"
                                                           Width="14" Height="14" Stretch="Uniform" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                             </ControlTemplate>
@@ -2050,7 +2048,7 @@
                                                                     </ContextMenu>
                                                                 </Border.ContextMenu>
                                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                                    <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                                    <Path Data="{DynamicResource ClockIconGeometry}"
                                                                           Width="9.5" Height="9.5" Stretch="Uniform" Fill="{Binding DueBadgeForeground}" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                                                     <TextBlock Text="{Binding DueDateBadgeText}" Foreground="{Binding DueBadgeForeground}" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                                 </StackPanel>
@@ -2097,7 +2095,7 @@
                                                                         Background="{DynamicResource ThemeSurface}" BorderBrush="#FFAA00" BorderThickness="1" CornerRadius="4"
                                                                         Padding="5,1" Margin="0,0,4,0" VerticalAlignment="Center" ToolTip="Target waktu tugas (Klik tombol jam untuk ubah)">
                                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                                        <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                                        <Path Data="{DynamicResource ClockIconGeometry}"
                                                                               Width="9" Height="9" Stretch="Uniform" Fill="#FFAA00" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                                                         <TextBlock Text="{Binding EditDueDateText}" Foreground="#FFD080" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                                         <Button Command="{Binding ClearEditDueDateCommand}" Background="Transparent" BorderThickness="0"
@@ -2136,7 +2134,7 @@
                                                                             <ControlTemplate TargetType="Button">
                                                                                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                                                                         BorderThickness="1.2" CornerRadius="6">
-                                                                                    <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                                                    <Path Data="{DynamicResource ClockIconGeometry}"
                                                                                           Width="12" Height="12" Stretch="Uniform" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                                                 </Border>
                                                                             </ControlTemplate>
@@ -2491,7 +2489,7 @@
                                             ToolTip="Buka Pemutar YouTube Music" Width="38" Height="38" Padding="0" Margin="0,0,8,0">
                                         <Grid Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Ellipse Fill="#FF0033" Width="20" Height="20"/>
-                                            <Path Data="M 0,0 L 7.5,5 L 0,10 Z" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1.5,0,0,0"/>
+                                            <Path Data="{DynamicResource PlayIconGeometry}" Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1.5,0,0,0"/>
                                         </Grid>
                                     </Button>
                                     <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSpotifyCommand}"
@@ -2542,20 +2540,20 @@
 
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button Style="{StaticResource SmallPillButton}" Command="{Binding PreviousCommand}" Width="38" Height="34" Padding="0" ToolTip="Sebelumnya" Margin="0,0,6,0">
-                                <Path Data="M 0 0 H 2.2 V 11 H 0 Z M 10 0 L 2.8 5.5 L 10 11 Z" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Path Data="{DynamicResource SkipPreviousIconGeometry}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Button>
                             <Button Style="{StaticResource ControlButtonStyle}" Command="{Binding TogglePlayPauseCommand}" Width="40" Height="38" Padding="0" ToolTip="Putar / Jeda" Margin="0,0,6,0">
                                 <Border Width="36" Height="36" CornerRadius="18" Background="#FFFFFF">
                                     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <Path Data="M 0 0 L 11 6.5 L 0 13 Z" Fill="#000000" Margin="2,0,0,0"
+                                        <Path Data="{DynamicResource PlayIconGeometry}" Width="13" Height="13" Stretch="Uniform" Fill="#000000" Margin="2,0,0,0"
                                               Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}, FallbackValue=Visible, TargetNullValue=Visible}"/>
-                                        <Path Data="M 0 0 H 3.5 V 12 H 0 Z M 6.2 0 H 9.7 V 12 H 6.2 Z" Fill="#000000"
+                                        <Path Data="{DynamicResource PauseIconGeometry}" Width="12" Height="12" Stretch="Uniform" Fill="#000000"
                                               Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
                                     </Grid>
                                 </Border>
                             </Button>
                             <Button Style="{StaticResource SmallPillButton}" Command="{Binding NextCommand}" Width="38" Height="34" Padding="0" ToolTip="Berikutnya" Margin="0">
-                                <Path Data="M 0 0 L 7.2 5.5 L 0 11 Z M 7.8 0 H 10 V 11 H 7.8 Z" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Path Data="{DynamicResource SkipNextIconGeometry}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Button>
                         </StackPanel>
 
@@ -2584,7 +2582,7 @@
 
                         <!-- Icon -->
                         <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="{DynamicResource ThemeSurface}" Margin="0,0,10,0">
-                            <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                            <Path Data="{DynamicResource ClockIconGeometry}"
                                   Width="16" Height="16" Stretch="Uniform" Fill="#FF6B8B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
 
@@ -2624,7 +2622,7 @@
                         <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="{DynamicResource ThemeSurface}" Margin="0,0,10,0">
                             <Grid>
                                 <Path Width="17" Height="17" Stretch="Uniform" Fill="#FF7EB6" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                      Data="M13.5,5.5 C14.6,5.5 15.5,4.6 15.5,3.5 C15.5,2.4 14.6,1.5 13.5,1.5 C12.4,1.5 11.5,2.4 11.5,3.5 C11.5,4.6 12.4,5.5 13.5,5.5 Z M9.8,8.9 L7,23 L9.1,23 L10.9,15 L13,17 L13,23 L15,23 L15,15.5 L12.9,13.5 L13.5,10.5 C14.8,12 16.8,13 19,13 L19,11 C17.1,11 15.5,10 14.7,8.6 L13.7,7 C13.3,6.4 12.7,6 12,6 C11.7,6 11.5,6.1 11.2,6.1 L6,8.3 L6,13 L8,13 L8,9.6 L9.8,8.9 Z">
+                                      Data="{DynamicResource WalkIconGeometry}">
                                     <Path.Style>
                                         <Style TargetType="Path">
                                             <Style.Triggers>
@@ -2636,7 +2634,7 @@
                                     </Path.Style>
                                 </Path>
                                 <Path Width="15" Height="15" Stretch="Uniform" Fill="#4FC3F7" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                      Data="M12,2 C12,2 5,10 5,15 C5,18.9 8.1,22 12,22 C15.9,22 19,18.9 19,15 C19,10 12,2 12,2 Z">
+                                      Data="{DynamicResource WaterDropIconGeometry}">
                                     <Path.Style>
                                         <Style TargetType="Path">
                                             <Setter Property="Visibility" Value="Collapsed"/>

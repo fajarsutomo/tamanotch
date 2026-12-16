@@ -11,6 +11,17 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.12.0] - 2026-12-16
+
+### Diubah
+- **Semua ikon kini dari satu keluarga: Google Material Icons gaya Filled, sebagaimana dipaketkan MUI (`@mui/icons-material`).** Sebelumnya ikon bercampur antara Material Design Icons komunitas (Pictogrammers) dan satu ikon set Google, serta campuran gaya isi penuh dan garis tepi. Berlaku untuk kamus ikon (`MaterialIcons`, 46 ikon tombol dan judul), ikon komponen di `Themes/Icons.xaml`, dan ikon yang dulu digambar langsung di XAML.
+- Ikon komponen notch baru: Musik `MusicNote`, Radio `Radio`, Live TV `LiveTv`, Al-Qur'an `MenuBook`, Claude `PieChart`, Sticky note `StickyNote2`, Monitor sistem `Dvr`, Browser `Public`, BMKG `Thunderstorm`, To-Do `AssignmentTurnedIn`, Waktu Sholat `NightsStay`, menu komponen `Window`.
+- Glyph Play/Pause/Next/Previous buatan tangan di notch, Radio, Al-Qur'an, Musik, dan Live TV diganti ikon MUI dengan ukuran tampil yang sama; ikon jam (batas waktu, target), pengingat bergerak dan minum, serta lonceng BMKG (dulu garis tepi) ikut diganti ikon MUI isi penuh.
+- **Baris atas notch lebih ringkas.** Ikon BMKG dihapus karena pill cuaca di baris bawah tampil pada kondisi yang sama dan membuka jendela BMKG. Ikon Pemakaian Claude disembunyikan selama pill kuota di baris bawah tampil; ikon tetap muncul sebagai jalan masuk bila fitur mati, belum login, atau datanya basi.
+- **Ikon baris atas rata bawah dengan jarak seragam.** Setiap ikon berada di kotak 17x17 dan diratakan ke bawah; ikon Sticky note dan Monitor kini digambar dengan aturan yang sama (geometri `NotesIconGeometry`, `MonitorIconGeometry`), dan Sticky note tetap seukuran sebelumnya (12,75 px). Ikon Browser tidak lagi berjarak dua kali lipat dari ikon di kirinya.
+- Atribusi ikon di README menunjuk ke Google Material Icons (MUI).
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.12.0.
+
 ## [1.11.1] - 2026-12-16
 
 ### Diperbaiki

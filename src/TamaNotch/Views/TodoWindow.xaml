@@ -666,7 +666,7 @@
                             Background="{DynamicResource ThemeSurface}" BorderBrush="#FFAA00" BorderThickness="1" CornerRadius="6"
                             Padding="8,2" Margin="0,0,0,6" HorizontalAlignment="Left">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                            <Path Data="{DynamicResource ClockIconGeometry}"
                                   Width="11" Height="11" Stretch="Uniform" Fill="#FFAA00" Margin="0,0,4,0" VerticalAlignment="Center"/>
                             <TextBlock Text="Target: " Foreground="#FFAA00" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding NewTodoDueDateText}" Foreground="#FFD080" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
@@ -751,7 +751,7 @@
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="1.5" CornerRadius="8">
-                                            <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                            <Path Data="{DynamicResource ClockIconGeometry}"
                                                   Width="14" Height="14" Stretch="Uniform" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -1040,7 +1040,7 @@
                                                             </ContextMenu>
                                                         </Border.ContextMenu>
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                            <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                            <Path Data="{DynamicResource ClockIconGeometry}"
                                                                   Width="9.5" Height="9.5" Stretch="Uniform" Fill="{Binding DueBadgeForeground}" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{Binding DueDateBadgeText}" Foreground="{Binding DueBadgeForeground}" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                         </StackPanel>
@@ -1087,7 +1087,7 @@
                                                                 Background="{DynamicResource ThemeSurface}" BorderBrush="#FFAA00" BorderThickness="1" CornerRadius="4"
                                                                 Padding="5,1" Margin="0,0,4,0" VerticalAlignment="Center" ToolTip="Target waktu tugas (Klik tombol jam untuk ubah)">
                                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                                <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                                <Path Data="{DynamicResource ClockIconGeometry}"
                                                                       Width="9" Height="9" Stretch="Uniform" Fill="#FFAA00" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                                                 <TextBlock Text="{Binding EditDueDateText}" Foreground="#FFD080" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                                 <Button Command="{Binding ClearEditDueDateCommand}" Background="Transparent" BorderThickness="0"
@@ -1126,7 +1126,7 @@
                                                                     <ControlTemplate TargetType="Button">
                                                                         <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                                                                 BorderThickness="1.2" CornerRadius="6">
-                                                                            <Path Data="M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22 C 17.52,22 22,17.52 22,12 C 22,6.48 17.52,2 12,2 Z M 12,20 C 7.59,20 4,16.41 4,12 C 4,7.59 7.59,4 12,4 C 16.41,4 20,7.59 20,12 C 20,16.41 16.41,20 12,20 Z M 11.25,6.5 L 11.25,12.5 L 15.5,15 L 16.25,13.75 L 12.75,11.75 L 12.75,6.5 Z"
+                                                                            <Path Data="{DynamicResource ClockIconGeometry}"
                                                                                   Width="12" Height="12" Stretch="Uniform" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                                         </Border>
                                                                     </ControlTemplate>

@@ -205,15 +205,15 @@
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,8">
                         <Button Style="{StaticResource SmallPillButton}" Command="{Binding PreviousQuranCommand}"
                                 Width="38" Height="34" Padding="0" ToolTip="Surah Sebelumnya" Margin="0,0,6,0">
-                            <Path Data="M 0 0 H 2.2 V 11 H 0 Z M 10 0 L 2.8 5.5 L 10 11 Z" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Path Data="{DynamicResource SkipPreviousIconGeometry}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Button>
                         <Button Style="{StaticResource SmallPillButton}" Command="{Binding ToggleQuranPlayPauseCommand}"
                                 Width="48" Height="38" Padding="0" ToolTip="Putar / Jeda"
                                 Background="#FFFFFF" BorderBrush="#FFFFFF" Margin="0,0,6,0">
                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Path Data="M 0 0 L 12 7 L 0 14 Z" Fill="#000000" Margin="2,0,0,0"
+                                <Path Data="{DynamicResource PlayIconGeometry}" Width="14" Height="14" Stretch="Uniform" Fill="#000000" Margin="2,0,0,0"
                                       Visibility="{Binding IsQuranPlaying, Converter={StaticResource InverseBoolToVis}}"/>
-                                <Path Data="M 0 0 H 3.8 V 13 H 0 Z M 6.8 0 H 10.6 V 13 H 6.8 Z" Fill="#000000"
+                                <Path Data="{DynamicResource PauseIconGeometry}" Width="13" Height="13" Stretch="Uniform" Fill="#000000"
                                       Visibility="{Binding IsQuranPlaying, Converter={StaticResource BoolToVis}}"/>
                             </Grid>
                         </Button>
@@ -223,7 +223,7 @@
                         </Button>
                         <Button Style="{StaticResource SmallPillButton}" Command="{Binding NextQuranCommand}"
                                 Width="38" Height="34" Padding="0" ToolTip="Surah Berikutnya" Margin="0,0,6,0">
-                            <Path Data="M 0 0 L 7.2 5.5 L 0 11 Z M 7.8 0 H 10 V 11 H 7.8 Z" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Path Data="{DynamicResource SkipNextIconGeometry}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Button>
                         <Button Style="{StaticResource SmallPillButton}" Command="{Binding RandomQuranCommand}"
                                 Width="38" Height="34" Padding="0" ToolTip="Putar surah acak" Margin="0">

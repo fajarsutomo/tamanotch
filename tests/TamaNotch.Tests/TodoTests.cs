@@ -1174,6 +1174,9 @@ public class TodoTests
         var vm = new TodoItemViewModel(item);
         Assert.True(vm.HasDueDate);
         Assert.Equal("Hari ini 18:15", vm.DueDateText);
+
+        // A due date still ahead is not overdue (an absolute 18:15 would fail when run in the evening)
+        vm.DueDate = DateTime.Now.AddHours(2);
         Assert.False(vm.IsOverdue);
 
         // Test overdue

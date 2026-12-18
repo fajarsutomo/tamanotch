@@ -166,6 +166,12 @@ public class AppSettings
     public bool IsRadioWindowOpen { get; set; } = false;
     public double RadioWindowLeft { get; set; } = -1;
     public double RadioWindowTop { get; set; } = -1;
+    /// <summary>
+    /// Posisi bilah mini Radio (jangkar). Mode penuh dibuka dari sini ke arah ruang kosong, dan mode mini selalu kembali ke
+    /// sini. Null = belum pernah disimpan (pakai RadioWindowLeft/Top lama bila ada). Boleh negatif (monitor kiri/atas).
+    /// </summary>
+    public double? RadioMiniLeft { get; set; }
+    public double? RadioMiniTop { get; set; }
     public double RadioWindowWidth { get; set; } = 410;
     public double RadioWindowHeight { get; set; } = 540;
     public bool IsRadioWindowCompact { get; set; } = false;

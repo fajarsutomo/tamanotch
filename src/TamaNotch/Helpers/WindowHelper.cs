@@ -1,4 +1,6 @@
 using Size = System.Windows.Size;
+using Point = System.Windows.Point;
+using Rect = System.Windows.Rect;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -42,30 +44,62 @@ public static class WindowHelper
         SetWindowLong(hwnd, GWL_EXSTYLE, extendedStyle | WS_EX_TOOLWINDOW);
     }
 
+    /// <summary>
+    /// Geser jendela secukupnya agar masuk area kerja layarnya (bukan melompat ke tengah atau ke tepi atas).
+    /// </summary>
     public static void EnsureInVisibleScreen(Window window)
     {
-        var screen = System.Windows.Forms.Screen.FromPoint(new System.Drawing.Point((int)window.Left, (int)window.Top));
-        var workingArea = screen.WorkingArea;
+        var area = GetWorkArea(window);
+        double left = ClampToArea(window.Left, window.ActualWidth, area.Left, area.Right);
+        double top = ClampToArea(window.Top, window.ActualHeight, area.Top, area.Bottom);
+        if (left != window.Left) window.Left = left;
+        if (top != window.Top) window.Top = top;
+    }
 
-        // Convert WinForms pixels to WPF DIPs
+    /// <summary>
+    /// Area kerja (di luar taskbar) layar tempat jendela berada, dalam satuan WPF. Layar dicari dari handle jendela,
+    /// bukan dari Left/Top: Left/Top bersatuan DIP sedangkan Screen.FromPoint memakai piksel fisik, sehingga pada
+    /// skala tampilan di atas 100% atau multi-monitor bisa memilih layar yang salah.
+    /// </summary>
+    public static Rect GetWorkArea(Window window)
+    {
+        var hwnd = new WindowInteropHelper(window).Handle;
+        var screen = hwnd != IntPtr.Zero
+            ? System.Windows.Forms.Screen.FromHandle(hwnd)
+            : System.Windows.Forms.Screen.PrimaryScreen;
+        if (screen == null) return new Rect(0, 0, 1280, 720);
+
         var source = PresentationSource.FromVisual(window);
         double dpiX = source?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
         double dpiY = source?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
+        var wa = screen.WorkingArea;
+        return new Rect(wa.Left / dpiX, wa.Top / dpiY, wa.Width / dpiX, wa.Height / dpiY);
+    }
 
-        double areaLeft = workingArea.Left / dpiX;
-        double areaTop = workingArea.Top / dpiY;
-        double areaWidth = workingArea.Width / dpiX;
-        double areaHeight = workingArea.Height / dpiY;
+    /// <summary>Posisi satu sumbu yang digeser secukupnya agar [pos, pos+size] masuk [min, max]; tepi awal didahulukan.</summary>
+    public static double ClampToArea(double pos, double size, double min, double max)
+    {
+        if (pos + size > max) pos = max - size;
+        if (pos < min) pos = min;
+        return pos;
+    }
 
-        if (window.Left < areaLeft || window.Left + window.ActualWidth > areaLeft + areaWidth)
-        {
-            window.Left = areaLeft + (areaWidth - window.ActualWidth) / 2.0;
-        }
+    /// <summary>
+    /// Posisi jendela mode penuh yang dibuka dari bilah mini di <paramref name="anchor"/>. Bila tidak muat ke kanan, jendela
+    /// melebar ke kiri (tepi kanan sejajar bilah mini); bila tidak muat ke bawah, jendela membuka ke atas (tepi bawah sejajar
+    /// bilah mini). Hasil akhir tetap dijepit ke dalam area kerja.
+    /// </summary>
+    public static Point PlaceExpanded(Rect area, Point anchor, Size mini, Size expanded)
+    {
+        double left = anchor.X;
+        if (left + expanded.Width > area.Right) left = anchor.X + mini.Width - expanded.Width;
 
-        if (window.Top < areaTop || window.Top + window.ActualHeight > areaTop + areaHeight)
-        {
-            window.Top = areaTop;
-        }
+        double top = anchor.Y;
+        if (top + expanded.Height > area.Bottom) top = anchor.Y + mini.Height - expanded.Height;
+
+        return new Point(
+            ClampToArea(left, expanded.Width, area.Left, area.Right),
+            ClampToArea(top, expanded.Height, area.Top, area.Bottom));
     }
 
     public static void DockToTopBezel(Window window)

@@ -11,6 +11,16 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.12.1] - 2026-12-18
+
+### Diperbaiki
+- **Jendela Radio tidak lagi melompat ke tengah layar saat daftar stasiun dibuka.** Bila jendela mini dekat tepi kanan, daftar kini melebar ke kiri dengan tepi kanan sejajar jendela mini; bila dekat tepi bawah, daftar dibuka ke atas dengan tepi bawah sejajar. Setiap sumbu hanya bergeser bila memang tidak muat.
+- **Posisi jendela mini Radio disimpan terpisah** (`RadioMiniLeft`/`RadioMiniTop`), sehingga kembali ke mode mini selalu ke tempat semula, bukan ke tengah atas layar. Pergeseran akibat membuka daftar tidak ikut tersimpan; menyeret jendela daftar ikut memindahkan posisi mini.
+- Posisi di monitor dengan koordinat negatif (di kiri atau atas monitor utama) kini tersimpan dan dipulihkan.
+- `WindowHelper.EnsureInVisibleScreen` menggeser jendela secukupnya agar masuk ke area kerja, bukan memindahkannya ke tengah atau ke atas; layar ditentukan dari handle jendela sehingga benar pada skala tampilan selain 100% dan pada monitor kedua. Berlaku untuk semua jendela yang memakainya.
+- Uji `TodoItemViewModel_DueDateProperties_FormatCorrectly` tidak lagi gagal bila dijalankan setelah pukul 18.15 (dulu memeriksa "belum lewat tenggat" dengan jam tetap 18:15).
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.12.1.
+
 ## [1.12.0] - 2026-12-16
 
 ### Diubah

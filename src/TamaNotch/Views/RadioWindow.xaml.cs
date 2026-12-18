@@ -1,5 +1,8 @@
 using System.Windows;
 using System.Windows.Input;
+using Point = System.Windows.Point;
+using Size = System.Windows.Size;
+using Vector = System.Windows.Vector;
 using TamaNotch.Helpers;
 using TamaNotch.Services.Settings;
 using TamaNotch.ViewModels;
@@ -32,37 +35,34 @@ public partial class RadioWindow : Window
         };
     }
 
+    // Jangkar = posisi bilah mini. Mode penuh dibuka dari jangkar ke arah ruang kosong (WindowHelper.PlaceExpanded);
+    // _expandShift = jangkar - posisi mode penuh, agar geseran mode penuh tidak tersimpan sebagai posisi mini.
+    private const double MiniWidth = 360;
+    private Point _anchor;
+    private Size _miniSize = new(MiniWidth, 60);
+    private Vector _expandShift;
+    private bool _placing;
+
     private void RadioWindow_Loaded(object sender, RoutedEventArgs e)
     {
         WindowHelper.SetToolWindow(this);
 
         var s = _settingsService.CurrentSettings;
-        if (s.RadioWindowLeft > 0 && s.RadioWindowTop > 0)
+        if (s.RadioMiniLeft is double miniLeft && s.RadioMiniTop is double miniTop)
         {
-            Left = s.RadioWindowLeft;
-            Top = s.RadioWindowTop;
+            _anchor = new Point(miniLeft, miniTop);
+        }
+        else if (s.RadioWindowLeft > 0 && s.RadioWindowTop > 0)
+        {
+            _anchor = new Point(s.RadioWindowLeft, s.RadioWindowTop);   // posisi dari versi lama
         }
         else
         {
-            var primary = System.Windows.Forms.Screen.PrimaryScreen;
-            if (primary != null)
-            {
-                var workArea = primary.WorkingArea;
-                var source = PresentationSource.FromVisual(this);
-                double dpiX = source?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
-                double dpiY = source?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
-
-                double areaLeft = workArea.Left / dpiX;
-                double areaTop = workArea.Top / dpiY;
-                double areaWidth = workArea.Width / dpiX;
-
-                Left = areaLeft + (areaWidth - Width) / 2.0;
-                Top = areaTop + 68;
-            }
+            var area = WindowHelper.GetWorkArea(this);
+            _anchor = new Point(area.Left + (area.Width - MiniWidth) / 2.0, area.Top + 68);
         }
 
         UpdateCompactMode(_viewModel.IsRadioWindowCompact);
-        WindowHelper.EnsureInVisibleScreen(this);
     }
 
     private void UpdateCompactMode(bool isCompact)
@@ -72,7 +72,7 @@ public partial class RadioWindow : Window
         {
             MinWidth = 280;
             MinHeight = 0;
-            Width = 360;
+            Width = MiniWidth;
         }
         else
         {
@@ -81,21 +81,68 @@ public partial class RadioWindow : Window
             Width = 410;
         }
 
-        Dispatcher.InvokeAsync(() => WindowHelper.EnsureInVisibleScreen(this));
+        // Ukuran baru (tinggi dari SizeToContent) baru pasti setelah layout; SizeChanged juga menata ulang bila ukurannya berubah.
+        Dispatcher.InvokeAsync(ApplyPlacement, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Tata posisi dari jangkar: mode mini tepat di jangkar, mode penuh ke arah ruang kosong. Keduanya tetap di dalam layar.</summary>
+    private void ApplyPlacement()
+    {
+        if (!IsLoaded || WindowState != WindowState.Normal || ActualWidth <= 0 || ActualHeight <= 0) return;
+
+        var area = WindowHelper.GetWorkArea(this);
+        Point target;
+        if (_viewModel.IsRadioWindowCompact)
+        {
+            _miniSize = new Size(ActualWidth, ActualHeight);
+            target = new Point(
+                WindowHelper.ClampToArea(_anchor.X, ActualWidth, area.Left, area.Right),
+                WindowHelper.ClampToArea(_anchor.Y, ActualHeight, area.Top, area.Bottom));
+            _anchor = target;
+            _expandShift = default;
+        }
+        else
+        {
+            target = WindowHelper.PlaceExpanded(area, _anchor, _miniSize, new Size(ActualWidth, ActualHeight));
+            _expandShift = _anchor - target;
+        }
+
+        _placing = true;
+        try
+        {
+            if (Left != target.X) Left = target.X;
+            if (Top != target.Y) Top = target.Y;
+        }
+        finally
+        {
+            _placing = false;
+        }
+
+        SaveAnchor();
+    }
+
+    private void SaveAnchor()
+    {
+        var s = _settingsService.CurrentSettings;
+        if (s.RadioMiniLeft == _anchor.X && s.RadioMiniTop == _anchor.Y) return;
+        s.RadioMiniLeft = _anchor.X;
+        s.RadioMiniTop = _anchor.Y;
+        _settingsService.Save();
     }
 
     private void RadioWindow_LocationChanged(object? sender, EventArgs e)
     {
-        if (WindowState == WindowState.Normal && Left > 0 && Top > 0)
-        {
-            _settingsService.CurrentSettings.RadioWindowLeft = Left;
-            _settingsService.CurrentSettings.RadioWindowTop = Top;
-            _settingsService.Save();
-        }
+        // Hanya geseran oleh pengguna (DragMove) yang memindah jangkar; penataan oleh ApplyPlacement tidak.
+        if (_placing || !IsLoaded || WindowState != WindowState.Normal) return;
+
+        _anchor = new Point(Left, Top) + _expandShift;
+        SaveAnchor();
     }
 
     private void RadioWindow_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        ApplyPlacement();
+
         if (!_viewModel.IsRadioWindowCompact && WindowState == WindowState.Normal && ActualWidth >= MinWidth)
         {
             _settingsService.CurrentSettings.RadioWindowWidth = ActualWidth;

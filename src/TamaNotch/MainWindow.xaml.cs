@@ -33,6 +33,9 @@ public partial class MainWindow : Window
     private PrayerWindow? _prayerWindow;
     private BmkgWindow? _bmkgWindow;
     private HotkeyManager? _hotkeyManager;
+
+    /// <summary>Hotkey tampil/sembunyi yang berhasil didaftarkan; null bila kosong atau dipakai aplikasi lain.</summary>
+    private string? _activeToggleHotkey;
     private bool _isRealExit;
 
     /// <summary>Lebar tepi DropCanvas di luar badan kapsul (sama dengan margin negatif di XAML); radius atas maksimum.</summary>
@@ -553,6 +556,7 @@ public partial class MainWindow : Window
                     _prayerWindow?.Hide();
                     _bmkgWindow?.Hide();
                     _musicWindow?.Hide();
+                    NotifyNotchHidden();
                 }
                 else
                 {
@@ -621,15 +625,25 @@ public partial class MainWindow : Window
         };
     }
 
+    /// <summary>Beri tahu cara memunculkan notch lagi, karena notch bisa tersembunyi tanpa sengaja.</summary>
+    private void NotifyNotchHidden()
+    {
+        string howToShow = _activeToggleHotkey != null
+            ? $"Tekan {_activeToggleHotkey} atau klik dua kali ikon tray untuk menampilkan."
+            : "Klik dua kali ikon tray untuk menampilkan.";
+        _trayService.ShowNotification("TAMANOTCH disembunyikan", howToShow);
+    }
+
     private void SetupHotkeys()
     {
         _hotkeyManager?.Dispose();
         _hotkeyManager = new HotkeyManager(this);
+        _activeToggleHotkey = null;
 
         var settings = _settingsService.CurrentSettings;
         if (!string.IsNullOrEmpty(settings.ToggleVisibilityHotkey))
         {
-            _hotkeyManager.Register(settings.ToggleVisibilityHotkey, () =>
+            bool registered = _hotkeyManager.Register(settings.ToggleVisibilityHotkey, () =>
             {
                 if (Visibility == Visibility.Visible)
                 {
@@ -637,6 +651,7 @@ public partial class MainWindow : Window
                     _todoWindow?.Hide();
                     _prayerWindow?.Hide();
                     _musicWindow?.Hide();
+                    NotifyNotchHidden();
                 }
                 else
                 {
@@ -652,6 +667,7 @@ public partial class MainWindow : Window
                     }
                 }
             }, out _);
+            if (registered) _activeToggleHotkey = settings.ToggleVisibilityHotkey;
         }
 
         if (!string.IsNullOrEmpty(settings.ToggleLyricsHotkey))
@@ -1676,8 +1692,8 @@ public partial class MainWindow : Window
     {
         if (!_isRealExit)
         {
+            // Alt+F4 saat notch sedang fokus diabaikan; menyembunyikan hanya lewat hotkey atau tray.
             e.Cancel = true;
-            Hide();
             return;
         }
 

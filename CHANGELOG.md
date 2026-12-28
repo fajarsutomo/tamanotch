@@ -11,6 +11,12 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.13.1] - 2026-12-28
+
+### Diperbaiki
+- Notch tidak lagi hilang diam-diam saat Alt+F4 ditekan ketika notch sedang fokus; Alt+F4 pada notch kini diabaikan.
+- Saat notch disembunyikan lewat hotkey atau tray, muncul notifikasi yang menjelaskan cara menampilkannya lagi (hotkey yang aktif, atau klik dua kali ikon tray).
+
 ## [1.13.0] - 2026-12-28
 
 ### Ditambahkan

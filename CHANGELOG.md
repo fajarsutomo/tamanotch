@@ -16,6 +16,7 @@ Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai 
 ### Diperbaiki
 - Notch tidak lagi hilang diam-diam saat Alt+F4 ditekan ketika notch sedang fokus; Alt+F4 pada notch kini diabaikan.
 - Saat notch disembunyikan lewat hotkey atau tray, muncul notifikasi yang menjelaskan cara menampilkannya lagi (hotkey yang aktif, atau klik dua kali ikon tray).
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.13.1.
 
 ## [1.13.0] - 2026-12-28
 

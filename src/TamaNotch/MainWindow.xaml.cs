@@ -971,6 +971,8 @@ public partial class MainWindow : Window
         _viewModel.SyncClaudeUsageWithSettings();
         _viewModel.SyncNotesWithSettings();
         _viewModel.SyncSystemMonitorWithSettings();
+        _viewModel.SyncRadioLyricsWithSettings();
+        _viewModel.SyncIdleLyricsWithSettings();
         _viewModel.RefreshComponentLayout();
         UpdateTodoWindowState();
         UpdatePrayerWindowState();

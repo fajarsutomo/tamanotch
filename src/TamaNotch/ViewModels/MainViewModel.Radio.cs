@@ -239,6 +239,7 @@ public partial class MainViewModel
         Action notify = () =>
         {
             if (IsRadioPlaying || IsRadioBuffering) StopQuranForOtherPlayback();
+            UpdateRadioMetadataListener();
             OnPropertyChanged(nameof(CurrentRadioStation));
             OnPropertyChanged(nameof(CurrentRadioStationName));
             OnPropertyChanged(nameof(CurrentRadioStationSubtitle));

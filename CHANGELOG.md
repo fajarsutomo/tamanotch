@@ -11,6 +11,25 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.13.0] - 2026-12-28
+
+### Ditambahkan
+- **Lirik untuk radio.** Selama radio memutar stasiun non-Religi, TAMANOTCH membuka koneksi kedua ke stasiun yang hanya membaca judul lagu (metadata ICY `StreamTitle`, audionya dibuang) lalu meneruskannya ke pencarian lirik LRCLIB yang sama dengan musik. Pemutar radio tidak disentuh.
+- Judul dibersihkan sebelum dicari: awalan seperti "Now Playing:" dibuang; iklan (`AD`), slogan, dan nama stasiun ditolak sehingga lirik kembali ke sesi musik Windows. Stasiun yang tidak mengirim judul (tanpa `icy-metaint`) langsung ditinggalkan tanpa memakai data.
+- Lagu pertama sesudah tersambung sudah berjalan di tengah, jadi liriknya ditampilkan tanpa sinkron; lagu berikutnya disinkronkan dari saat judul berganti (offset manual per lagu tetap bisa dipakai).
+- Musik lain yang benar-benar sedang diputar (Spotify, YouTube Music, browser) tetap menang atas radio; sesi yang dijeda tidak mengganggu lirik radio.
+- Sakelar baru di Pengaturan > Lirik: "Lirik untuk radio" (aktif bawaan). Koneksi kedua memakai data tambahan sebesar bitrate stasiun, sekitar 58 MB per jam untuk 128 kbps.
+- **Lirik satu baris di notch idle** (opsional, nonaktif bawaan; Pengaturan > Lirik). Saat lagu dengan lirik bersinkron diputar, baris yang sedang dinyanyikan menggantikan mata di notch idle dengan lebar kapsul tetap. Hanya untuk Spotify (aplikasi desktop atau pemutar TAMANOTCH) dan YouTube Music di TAMANOTCH, karena posisi lagunya dilaporkan pemutar dan barisnya tepat waktu; radio, browser, Jellyfin, dan Live TV tidak ikut. Notifikasi BMKG, sholat, dan pengingat kesehatan tetap didahulukan, dan mata kembali saat lagu dijeda.
+
+### Diubah
+- **Ikon cuaca kini MUI isi penuh** (dulu garis tepi buatan tangan), di pill cuaca island dan di jendela BMKG: Cerah `WbSunny`, Malam cerah `Bedtime`, Cerah berawan `FilterDrama`, Berawan `Cloud`, Hujan `BeachAccess` (MUI tidak punya ikon hujan), Petir `Thunderstorm`, Kabut `Foggy`.
+- **Emoji dan simbol teks di island diganti ikon MUI:** tombol pembaruan (`AutoAwesome`, `ArrowUpward`), menu komponen (`Window`), status Google Drive (`Cloud`), daftar tugas kosong (`Celebration`), musik belum diputar (`MusicNote`), panah kategori (`ExpandMore`/`ChevronRight`), Buka/Tutup Semua (`UnfoldMore`/`UnfoldLess`), pegangan geser (`DragIndicator`), tombol Kembali (`ArrowBack`), centang kotak (`Check`), panah dropdown (`ArrowDropDown`), dan ikon Pin di menu klik kanan.
+- Logo layanan (YouTube Music, Spotify, Jellyfin) tetap logo merek masing-masing karena tidak ada di MUI.
+
+### Diperbaiki
+- Lirik meleset bila lagu tidak dimulai dari awal (TAMANOTCH dibuka di tengah lagu, atau info lagu diperbarui saat lagu berjalan). Pemutar berbasis Chromium seperti Spotify dan YouTube Music hanya memperbarui posisi di Windows saat play, jeda, atau seek, jadi posisi yang dibaca bisa tertinggal beberapa menit (terukur: tetap 0:00 selama hampir 3 menit). Posisi kini dihitung dari nilai terakhir ditambah waktu yang berlalu sejak nilai itu dicatat.
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.13.0.
+
 ## [1.12.1] - 2026-12-18
 
 ### Diperbaiki

@@ -98,6 +98,7 @@ public partial class MainViewModel
         get => _currentLyrics;
         private set
         {
+            _lyricsTrackKey = value == null ? null : _currentTrack?.UniqueSongKey;
             if (SetProperty(ref _currentLyrics, value))
             {
                 OnPropertyChanged(nameof(IsLyricsSynced));
@@ -258,12 +259,14 @@ public partial class MainViewModel
     {
         _ = _mediaService.PauseSessionByKeywordAsync("spotify");
         StopQuranForOtherPlayback();
+        SetLastInAppPlayer(InAppPlayer.YouTubeMusic);
         PlaybackStartedOnYouTubeMusic?.Invoke();
     }
 
     public void NotifySpotifyPlaying()
     {
         StopQuranForOtherPlayback();
+        SetLastInAppPlayer(InAppPlayer.Spotify);
         PlaybackStartedOnSpotify?.Invoke();
     }
 

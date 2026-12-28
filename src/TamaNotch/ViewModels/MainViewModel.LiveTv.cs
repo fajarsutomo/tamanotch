@@ -337,7 +337,11 @@ public partial class MainViewModel
     {
         Action notify = () =>
         {
-            if (IsLiveTvPlaying || IsLiveTvBuffering) StopQuranForOtherPlayback();
+            if (IsLiveTvPlaying || IsLiveTvBuffering)
+            {
+                StopQuranForOtherPlayback();
+                SetLastInAppPlayer(InAppPlayer.Other);
+            }
             OnPropertyChanged(nameof(CurrentLiveTvChannel));
             OnPropertyChanged(nameof(CurrentLiveTvChannelName));
             OnPropertyChanged(nameof(CurrentLiveTvChannelSubtitle));

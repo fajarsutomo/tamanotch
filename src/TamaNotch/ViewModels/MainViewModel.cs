@@ -785,8 +785,8 @@ ExpandPrayerWindowCommand = new RelayCommand(() => IsPrayerWindowCompact = false
             RequestOpenBmkg?.Invoke();
         });
 
-        _mediaService.TrackChanged += OnTrackChanged;
-        _mediaService.TimelineUpdated += OnTimelineUpdated;
+        _mediaService.TrackChanged += OnMediaTrackChanged;
+        _mediaService.TimelineUpdated += OnMediaTimelineUpdated;
         _mediaService.SessionsChanged += (s, list) =>
         {
             if (System.Windows.Application.Current?.Dispatcher != null && !System.Windows.Application.Current.Dispatcher.CheckAccess())

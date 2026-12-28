@@ -109,7 +109,7 @@ public partial class MainViewModel
         ? $"{CurrentTrack?.Title} - {CurrentTrack?.Artist}\nKlik untuk perluas pemutar & lirik"
         : "Pemutar Musik TAMANOTCH (Klik untuk perluas pemutar & lirik)";
 
-    public string PinMenuText => IsPinned ? "Lepas Pin Notch (Otomatis ke Logo saat Idle)" : "📌 Pin Notch (Tetap Tampilkan 5 Ikon)";
+    public string PinMenuText => IsPinned ? "Lepas Pin Notch (Otomatis ke Logo saat Idle)" : "Pin Notch (Tetap Tampilkan 5 Ikon)";
 
     public string ComponentDisplayMode
     {

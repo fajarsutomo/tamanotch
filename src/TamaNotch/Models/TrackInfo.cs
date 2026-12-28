@@ -19,6 +19,9 @@ public class TrackInfo
     public bool CanNext { get; set; }
     public bool CanSeek { get; set; }
 
+    /// <summary>Posisi di dalam lagu tidak diketahui (radio yang baru tersambung di tengah lagu): lirik ditampilkan tanpa sinkron.</summary>
+    public bool IsPositionUnknown { get; set; }
+
     public string UniqueSongKey => $"{NormalizeForComparison(Title)}___{NormalizeForComparison(Artist)}";
 
     private static string NormalizeForComparison(string? text)

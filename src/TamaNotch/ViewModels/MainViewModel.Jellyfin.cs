@@ -13,6 +13,7 @@ public partial class MainViewModel
 
     public void NotifyJellyfinPlaying()
     {
+        SetLastInAppPlayer(InAppPlayer.Other);
         // Spotify (aplikasi), radio, dan Live TV tidak boleh bertumpuk dengan Jellyfin.
         _ = _mediaService.PauseSessionByKeywordAsync("spotify");
         if (IsRadioPlaying || IsRadioBuffering)

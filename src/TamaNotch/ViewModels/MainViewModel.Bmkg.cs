@@ -480,7 +480,7 @@ public partial class MainViewModel
     /// <summary>Ada banner notifikasi yang sedang tampil di island; island tidak boleh menciut selama itu.</summary>
     public bool HasVisibleIslandBanner => ShowBmkgBanner || ShowWellnessBanner;
 
-    public bool ShowEyesInIdle => ShowIdleEyes && !ShowAlertNotch && !ShowPrayerNotch && !ShowWellnessNotch;
+    public bool ShowEyesInIdle => ShowIdleEyes && !ShowAlertNotch && !ShowPrayerNotch && !ShowWellnessNotch && !ShowLyricNotch;
 
     public string AlertNotchText
     {
@@ -526,6 +526,11 @@ public partial class MainViewModel
     protected override void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string? propertyName = null)
     {
         base.OnPropertyChanged(propertyName);
+        if (propertyName is not null && LyricNotchInputs.Contains(propertyName))
+        {
+            RefreshLyricNotch();
+            if (propertyName == nameof(CurrentTrack)) base.OnPropertyChanged(nameof(LyricNotchTooltip));
+        }
         if (propertyName == nameof(ShowComponentIcons))
         {
             if (!ShowComponentIcons && _embeddedPanel != null) EmbeddedPanel = null;

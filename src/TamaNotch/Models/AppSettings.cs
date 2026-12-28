@@ -65,6 +65,12 @@ public class AppSettings
     public bool IsPinned { get; set; } = false;
     public string PreferredSessionId { get; set; } = string.Empty;
     public bool AutoSearchLyrics { get; set; } = true;
+
+    /// <summary>Baca judul lagu dari stasiun radio (koneksi kedua, data tambahan sebesar bitrate stasiun) untuk lirik.</summary>
+    public bool RadioLyricsEnabled { get; set; } = true;
+
+    /// <summary>Lirik satu baris di notch idle menggantikan mata (hanya Spotify dan YouTube Music).</summary>
+    public bool IdleLyricsEnabled { get; set; }
     public bool ClickThroughInLyricsMode { get; set; } = false;
     public string ToggleVisibilityHotkey { get; set; } = "Ctrl+Alt+N";
     public string ToggleLyricsHotkey { get; set; } = "Ctrl+Alt+L";

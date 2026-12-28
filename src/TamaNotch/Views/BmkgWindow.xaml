@@ -216,8 +216,7 @@
                     <Border Grid.Column="0" Width="34" Height="34" CornerRadius="9" Margin="0,0,8,0"
                             Background="{DynamicResource ThemeSurfaceRaised}" BorderBrush="#4E5882" BorderThickness="1">
                         <Path Data="{Binding BmkgWeatherIconGeometry}"
-                              Stroke="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
-                              StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              Fill="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
                               Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
 
@@ -288,8 +287,7 @@
                                 <Border Grid.Column="0" Width="30" Height="30" CornerRadius="9"
                                         Background="{DynamicResource ThemeSurfaceRaised}" BorderBrush="#485680" BorderThickness="1" Margin="0,0,8,0" VerticalAlignment="Center">
                                     <Path Data="{Binding BmkgWeatherIconGeometry}"
-                                          Stroke="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
-                                          StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          Fill="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
                                           Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
 
@@ -344,8 +342,7 @@
                                     <Border x:Name="TabBorder" CornerRadius="10" Padding="10,7" BorderThickness="1.3" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLineStrong}">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Path Data="{Binding BmkgWeatherIconGeometry}"
-                                                  Stroke="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
-                                                  StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  Fill="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
                                                   Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                             <TextBlock Text="Prakiraan Cuaca" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                             <Border Background="{DynamicResource ThemeSurfaceRaised}" BorderBrush="#2E6444" BorderThickness="1" CornerRadius="5" Padding="5,1" VerticalAlignment="Center">
@@ -650,8 +647,7 @@
                                     <Border Grid.Column="0" Width="56" Height="56" CornerRadius="15"
                                             Background="{DynamicResource ThemeSurfaceRaised}" BorderBrush="#424E78" BorderThickness="1.2" Margin="0,0,12,0" VerticalAlignment="Center">
                                         <Path Data="{Binding BmkgWeatherIconGeometry}"
-                                              Stroke="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
-                                              StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Fill="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
                                               Width="30" Height="30" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
 
@@ -753,8 +749,7 @@
                                                             </Border>
                                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                                 <Path Data="{Binding DominantWeatherIconGeometry}"
-                                                                      Stroke="{Binding DominantWeatherIconColor, FallbackValue=#FFD43B}"
-                                                                      StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                                      Fill="{Binding DominantWeatherIconColor, FallbackValue=#FFD43B}"
                                                                       Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                                                 <TextBlock Text="{Binding DayTitle}" Foreground="{DynamicResource ThemeText}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                                                 <TextBlock Text="{Binding DominantWeatherDesc}" Foreground="{DynamicResource ThemeTextSecondary}" FontSize="10" FontWeight="Medium" VerticalAlignment="Center"/>
@@ -789,8 +784,7 @@
                                                                                 <!-- Bright Vector Weather Icon -->
                                                                                 <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeSurface}" Margin="0,4,0,3" HorizontalAlignment="Center">
                                                                                     <Path Data="{Binding WeatherIconGeometry}"
-                                                                                          Stroke="{Binding WeatherIconColor, FallbackValue=#FFD43B}"
-                                                                                          StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                                                          Fill="{Binding WeatherIconColor, FallbackValue=#FFD43B}"
                                                                                           Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                                                 </Border>
                                                                                 <TextBlock Text="{Binding TemperatureFormatted}" FontSize="12.5" FontWeight="ExtraBold" Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Center"/>

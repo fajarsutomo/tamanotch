@@ -343,9 +343,9 @@ public partial class MainViewModel
             return;
         }
 
-        if (!CurrentLyrics.IsSynced)
+        if (!CurrentLyrics.IsSynced || CurrentTrack.IsPositionUnknown)
         {
-            ActiveLyric = CurrentLyrics.PlainLyrics;
+            ActiveLyric = PlainTextOf(CurrentLyrics);
             PreviousLyric = string.Empty;
             NextLyric = string.Empty;
             return;
@@ -371,6 +371,12 @@ public partial class MainViewModel
             }
         }
     }
+
+    /// <summary>Teks lirik tanpa sinkron; lirik bersinkron tanpa teks polos disusun dari barisnya.</summary>
+    public static string PlainTextOf(SongLyrics lyrics)
+        => !string.IsNullOrWhiteSpace(lyrics.PlainLyrics) || !lyrics.IsSynced
+            ? lyrics.PlainLyrics
+            : string.Join("\n", lyrics.Lines.Select(l => l.Text).Where(t => !string.IsNullOrWhiteSpace(t)));
 
     private readonly object _autoSyncLock = new();
 

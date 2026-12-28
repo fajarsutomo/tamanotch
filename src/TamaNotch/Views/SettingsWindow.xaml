@@ -762,7 +762,12 @@
                     <StackPanel>
                         <TextBlock Text="Lirik &amp; Integrasi LRCLIB" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" Margin="0,0,0,8"/>
                         <CheckBox Content="Cari lirik otomatis di LRCLIB saat lagu berganti" IsChecked="{Binding AutoSearchLyrics}"/>
-                        
+                        <CheckBox Content="Lirik untuk radio (baca judul lagu dari stasiun)" IsChecked="{Binding RadioLyricsEnabled}" Margin="0,6,0,0"/>
+                        <TextBlock Text="Membuka koneksi kedua ke stasiun selama radio diputar, jadi memakai data tambahan sebesar bitrate stasiun (sekitar 58 MB per jam untuk 128 kbps). Tidak berlaku untuk stasiun Religi dan stasiun yang tidak mengirim judul lagu."
+                                   TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource ThemeTextSecondary}" Margin="0,2,0,0"/>                        
+                        <CheckBox Content="Lirik satu baris di notch idle (Spotify dan YouTube Music)" IsChecked="{Binding IdleLyricsEnabled}" Margin="0,8,0,0"/>
+                        <TextBlock Text="Saat lagu bersinkron diputar, baris lirik yang sedang dinyanyikan menggantikan mata di notch idle. Hanya untuk Spotify (aplikasi atau pemutar TAMANOTCH) dan YouTube Music di TAMANOTCH, karena posisi lagunya tepat. Notifikasi tetap didahulukan."
+                                   TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource ThemeTextSecondary}" Margin="0,2,0,0"/>
                         <TextBlock Text="Catatan privasi: Pencarian mengirim metadata lagu (judul, artis, album) ke API publik LRCLIB." 
                                    TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource ThemeTextSecondary}" Margin="0,4,0,10"/>
 

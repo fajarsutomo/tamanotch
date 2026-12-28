@@ -199,6 +199,22 @@ public class WindowsMediaSessionService : IMediaSessionService
     /// </summary>
     public static readonly TimeSpan NotificationClipMaxDuration = TimeSpan.FromSeconds(15);
 
+    /// <summary>
+    /// Posisi saat ini dari timeline SMTC. Pemutar (terutama Chromium/WebView2: Spotify dan YouTube Music) hanya
+    /// memperbarui posisi saat play, jeda, atau seek; selama lagu berjalan, Position tetap bernilai lama dan
+    /// LastUpdatedTime menandai kapan nilai itu benar. Saat diputar, tambahkan waktu yang berlalu sejak itu.
+    /// </summary>
+    public static TimeSpan EstimateLivePosition(TimeSpan position, DateTimeOffset lastUpdated, DateTimeOffset now,
+        bool isPlaying, double playbackRate, TimeSpan endTime)
+    {
+        if (!isPlaying || lastUpdated.Year < 2000) return position;   // tanpa cap waktu yang sah: pakai apa adanya
+        var elapsed = now - lastUpdated;
+        if (elapsed <= TimeSpan.Zero) return position;
+        var rate = playbackRate > 0 ? playbackRate : 1.0;
+        var estimate = position + TimeSpan.FromTicks((long)(elapsed.Ticks * rate));
+        return endTime > TimeSpan.Zero && estimate > endTime ? endTime : estimate;
+    }
+
     public static bool IsNotificationClip(TimeSpan duration)
         => duration > TimeSpan.Zero && duration < NotificationClipMaxDuration;
 
@@ -346,9 +362,11 @@ public class WindowsMediaSessionService : IMediaSessionService
             var timeline = sender.GetTimelineProperties();
             if (timeline != null && _currentTrack != null)
             {
-                _currentTrack.Position = timeline.Position;
+                var position = EstimateLivePosition(timeline.Position, timeline.LastUpdatedTime, DateTimeOffset.Now,
+                    _currentTrack.IsPlaying, _currentTrack.PlaybackRate, timeline.EndTime);
+                _currentTrack.Position = position;
                 _currentTrack.Duration = timeline.EndTime;
-                TimelineUpdated?.Invoke(this, timeline.Position);
+                TimelineUpdated?.Invoke(this, position);
             }
         }
         catch
@@ -410,7 +428,10 @@ public class WindowsMediaSessionService : IMediaSessionService
                 Artist = mediaProps.Artist ?? string.Empty,
                 Album = mediaProps.AlbumTitle ?? string.Empty,
                 Duration = timeline?.EndTime ?? TimeSpan.Zero,
-                Position = timeline?.Position ?? TimeSpan.Zero,
+                Position = timeline == null
+                    ? TimeSpan.Zero
+                    : EstimateLivePosition(timeline.Position, timeline.LastUpdatedTime, DateTimeOffset.Now,
+                        isPlaying, playbackInfo?.PlaybackRate ?? 1.0, timeline.EndTime),
                 IsPlaying = isPlaying,
                 PlaybackRate = playbackInfo?.PlaybackRate ?? 1.0,
                 Thumbnail = thumbnail,

@@ -18,8 +18,35 @@ public partial class SettingsViewModel
         }
     }
 
-    public double LyricsFontSize
+    public bool RadioLyricsEnabled
     {
+        get => Settings.RadioLyricsEnabled;
+        set
+        {
+            if (Settings.RadioLyricsEnabled != value)
+            {
+                Settings.RadioLyricsEnabled = value;
+                _settingsService.Save();
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public bool IdleLyricsEnabled
+    {
+        get => Settings.IdleLyricsEnabled;
+        set
+        {
+            if (Settings.IdleLyricsEnabled != value)
+            {
+                Settings.IdleLyricsEnabled = value;
+                _settingsService.Save();
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public double LyricsFontSize    {
         get => Settings.LyricsFontSize;
         set
         {

@@ -10,6 +10,8 @@ public interface IRadioService : IDisposable
     double Volume { get; set; }
     bool IsMuted { get; set; }
     string StatusMessage { get; }
+    /// <summary>Alamat aliran yang sedang dibuka (bisa alamat cadangan); null bila berhenti.</summary>
+    string? CurrentStreamUrl { get; }
 
     event Action? StateChanged;
     event Action<RadioStation?>? StationChanged;

@@ -41,6 +41,9 @@ public class RadioService : IRadioService
     public RadioPlaybackState PlaybackState => _playbackState;
     public string StatusMessage => _statusMessage;
 
+    private string? _currentStreamUrl;
+    public string? CurrentStreamUrl => _currentStreamUrl;
+
     public double Volume
     {
         get => _settingsService.CurrentSettings.RadioVolume;
@@ -211,6 +214,7 @@ public class RadioService : IRadioService
         }
 
         _triedUrlsInCurrentSession.Add(url);
+        _currentStreamUrl = url;
         int attemptVersion = Interlocked.Increment(ref _playAttemptVersion);
         _hasCurrentAttemptOpened = false;
         CancelConnectTimeout();
@@ -530,6 +534,7 @@ public class RadioService : IRadioService
         }
 
         _playbackState = RadioPlaybackState.Stopped;
+        _currentStreamUrl = null;
         _statusMessage = _currentStation != null ? $"Dihentikan • {_currentStation.Name}" : "Siap memutar radio";
 
         lock (_playerLock)

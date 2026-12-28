@@ -190,9 +190,9 @@
                     <ControlTemplate TargetType="CheckBox">
                         <Border x:Name="BoxBorder" Width="18" Height="18" CornerRadius="5"
                                 Background="{DynamicResource ThemeSurfaceDeep}" BorderBrush="{DynamicResource ThemeLineStrong}" BorderThickness="1.2">
-                            <Path x:Name="CheckMark" Data="M 3 8 L 7 12 L 14 4" Stroke="#000000" StrokeThickness="1.8"
-                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                  Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,1,0,0"/>
+                            <Path x:Name="CheckMark" Data="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" Fill="#000000"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
@@ -289,7 +289,7 @@
                                              FontSize="11" CaretBrush="#FFFFFF"/>
 
                                     <!-- Placeholder when empty -->
-                                    <TextBlock Grid.Column="0" Text="Kategori &#x25BE;" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5"
+                                    <TextBlock Grid.Column="0" Text="Kategori" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5"
                                                IsHitTestVisible="False" Margin="7,0,0,0" VerticalAlignment="Center">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
@@ -310,7 +310,7 @@
                                         <ToggleButton.Template>
                                             <ControlTemplate TargetType="ToggleButton">
                                                 <Border Background="Transparent">
-                                                    <Path Data="M 0 0 L 3.5 3.5 L 7 0 Z" Fill="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <Path Data="m7 10 5 5 5-5z" Width="10" Height="5" Stretch="Uniform" Fill="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                             </ControlTemplate>
                                         </ToggleButton.Template>
@@ -423,18 +423,22 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
                         <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="4">
-                            <TextBlock x:Name="chevron" Text="▾" FontSize="11" FontWeight="Bold"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="{TemplateBinding Foreground}"/>
+                            <!-- MUI ExpandMore (terbuka) / ChevronRight (tertutup), kanvas 24x24 -->
+                            <Viewbox Width="15" Height="15" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Canvas Width="24" Height="24">
+                                    <Path x:Name="chevron" Data="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                                          Fill="{TemplateBinding Foreground}"/>
+                                </Canvas>
+                            </Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="False">
-                                <Setter TargetName="chevron" Property="Text" Value="▸"/>
-                                <Setter TargetName="chevron" Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
+                                <Setter TargetName="chevron" Property="Data" Value="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                <Setter TargetName="chevron" Property="Fill" Value="{DynamicResource ThemeTextMuted}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
-                                <Setter TargetName="chevron" Property="Foreground" Value="{DynamicResource ThemeText}"/>
+                                <Setter TargetName="chevron" Property="Fill" Value="{DynamicResource ThemeText}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -540,6 +544,10 @@
                             <Setter Property="Height" Value="{Binding IdleFrameHeight}"/>
                             <Setter Property="Effect" Value="{Binding IdleGlowEffect}"/>
                         </DataTrigger>
+                        <!-- Notch lirik: bingkai idle, lebar tetap agar kapsul tidak berubah setiap baris -->
+                        <DataTrigger Binding="{Binding ShowLyricNotch}" Value="True">
+                            <Setter Property="Width" Value="{Binding LyricNotchWidth}"/>
+                        </DataTrigger>
                         <!-- Notch notifikasi (gempa besar / cuaca ekstrem): tinggi sama dengan idle, lebar mengikuti pesan, frame merah -->
                         <DataTrigger Binding="{Binding ShowAlertNotch}" Value="True">
                             <Setter Property="BorderBrush" Value="{Binding AlertFrameBrush}"/>
@@ -576,7 +584,7 @@
                               Foreground="{DynamicResource ThemeText}" Visibility="{Binding IsCompactMode, Converter={StaticResource BoolToVis}}"/>
                     <MenuItem Header="Perkecil ke Notch" Command="{Binding SetModeCommand}" CommandParameter="Compact"
                               Foreground="{DynamicResource ThemeText}" Visibility="{Binding IsExpandedMode, Converter={StaticResource BoolToVis}}"/>
-                    <MenuItem Header="{Binding PinMenuText}" Command="{Binding TogglePinCommand}" Foreground="{DynamicResource ThemeText}"/>
+                    <MenuItem Header="{Binding PinMenuText}" Command="{Binding TogglePinCommand}" Foreground="{DynamicResource ThemeText}" Icon="{icons:Icon Pin, Size=14}"/>
                     <MenuItem Header="Pengaturan" Command="{Binding OpenSettingsCommand}" Foreground="{DynamicResource ThemeText}"/>
                     <Separator Background="{DynamicResource ThemeSurfaceRaised}"/>
                     <MenuItem Header="Tutup / Keluar Aplikasi" Command="{Binding ExitApplicationCommand}" Foreground="#FF6666"/>
@@ -827,6 +835,15 @@
                         </StackPanel>
 
 
+                        <!-- TENGAH (alternatif): lirik satu baris (Spotify/YouTube Music) menggantikan mata. -->
+                        <Border Grid.Column="1" Visibility="{Binding ShowLyricNotch, Converter={StaticResource BoolToVis}}"
+                                VerticalAlignment="Center" Margin="6,0" Background="Transparent"
+                                ToolTip="{Binding LyricNotchTooltip}">
+                            <TextBlock Text="{Binding ActiveLyric}" Foreground="{DynamicResource ThemeText}" FontSize="12" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" TextAlignment="Center"
+                                       MaxWidth="{Binding LyricNotchMaxTextWidth}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
                         <!-- TENGAH (alternatif): pesan peringatan BMKG satu baris menggantikan mata. Klik membuka detail. -->
                         <Border Grid.Column="1" Visibility="{Binding ShowAlertNotch, Converter={StaticResource BoolToVis}}"
                                 VerticalAlignment="Center" Margin="6,0" Cursor="Hand" Background="Transparent"
@@ -1027,8 +1044,7 @@
                                     <Border Width="22" Height="22" CornerRadius="7" Background="{DynamicResource MetallicIconBadgeBgBrush}"
                                             BorderBrush="{DynamicResource MetallicIconBadgeBorderBrush}" BorderThickness="1" Margin="0,0,5,0" VerticalAlignment="Center">
                                         <Path Data="{Binding BmkgWeatherIconGeometry}"
-                                              Stroke="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
-                                              StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Fill="{Binding BmkgWeatherIconColor, FallbackValue=#FFD43B}"
                                               Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <TextBlock Text="{Binding BmkgWeatherTempText}" Foreground="{DynamicResource ThemeText}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0"/>
@@ -1097,7 +1113,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding OpenUpdateCommand}"/>
                             </Border.InputBindings>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Text="&#x2B06;" Foreground="#30D158" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0"
+                                <icons:IconPath Kind="ArrowUpward" Fill="#30D158" Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,3,0"
                                            Visibility="{Binding HasAvailableUpdate, Converter={StaticResource BoolToVis}}"/>
                                 <TextBlock Text="{Binding VersionButtonText}" Foreground="{DynamicResource ThemeTextBody}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
@@ -1167,7 +1183,7 @@
                                         ToolTip="Versi baru tersedia! Klik untuk memperbarui TAMANOTCH" 
                                         Padding="6,3" Margin="0,0,3,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#x2728;" FontSize="10" Margin="0,0,3,0" VerticalAlignment="Center"/>
+                                        <icons:IconPath Kind="AutoAwesome" Fill="#FFD43B" Width="12" Height="12" Margin="0,0,3,0" VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding VersionButtonText}" 
                                                    Foreground="{DynamicResource ThemeText}" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
                                     </StackPanel>
@@ -1497,7 +1513,7 @@
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding ToggleComponentsMenuCommand}" ToolTip="Kelola komponen notch"
                                         Visibility="{Binding ShowMusicSection, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,4,0">
-                                    <TextBlock Text="&#x1F371;" FontSize="10"/>
+                                    <Path Data="{DynamicResource LuxuryComponentsGridGeometry}" Width="12" Height="12" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding OpenSettingsCommand}" Content="{icons:Icon Settings}" ToolTip="Pengaturan"
                                         Visibility="{Binding ShowMusicSection, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,4,0"/>
@@ -1517,14 +1533,14 @@
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding ExpandAllCategoriesCommand}"
                                         ToolTip="Buka (Expand) seluruh kategori tugas" Padding="6,2" Margin="4,0,0,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="⊞" FontSize="10" Margin="0,0,3,0"/>
+                                        <icons:IconPath Kind="UnfoldMore" Width="12" Height="12" Margin="0,0,2,0"/>
                                         <TextBlock Text="Buka Semua" FontSize="10.5"/>
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding CollapseAllCategoriesCommand}"
                                         ToolTip="Tutup (Collapse) seluruh kategori tugas" Padding="6,2" Margin="3,0,0,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="⊟" FontSize="10" Margin="0,0,3,0"/>
+                                        <icons:IconPath Kind="UnfoldLess" Width="12" Height="12" Margin="0,0,2,0"/>
                                         <TextBlock Text="Tutup Semua" FontSize="10.5"/>
                                     </StackPanel>
                                 </Button>
@@ -1564,18 +1580,20 @@
                                 <Button Style="{StaticResource SmallPillButton}" Command="{Binding SyncGoogleDriveCommand}"
                                         ToolTip="{Binding GoogleDriveSyncTooltip}" Padding="6,2" Margin="6,0,0,0">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <TextBlock Text="&#x2601;" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="#FFAA44"/>
+                                        <!-- MUI Cloud -->
+                                        <Path Data="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96"
+                                              Width="13" Height="13" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center">
+                                            <Path.Style>
+                                                <Style TargetType="Path">
+                                                    <Setter Property="Fill" Value="#FFAA44"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsGoogleDriveConnected}" Value="True">
-                                                            <Setter Property="Foreground" Value="#4CD964"/>
+                                                            <Setter Property="Fill" Value="#4CD964"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
+                                            </Path.Style>
+                                        </Path>
                                         <TextBlock Text="{Binding GoogleDriveStatusButtonText}" FontSize="10" VerticalAlignment="Center">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
@@ -1871,7 +1889,7 @@
                                 <!-- Tampilan saat kosong -->
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                             Visibility="{Binding FilteredTodos.IsEmpty, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock Text="&#x1F389;" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                    <icons:IconPath Kind="Celebration" Fill="{DynamicResource ThemeTextMuted}" Width="22" Height="22" HorizontalAlignment="Center" Margin="0,0,0,4"/>
                                     <TextBlock Text="Tidak ada tugas saat ini" Foreground="{DynamicResource ThemeTextMuted}" FontSize="11" HorizontalAlignment="Center"/>
                                 </StackPanel>
 
@@ -1926,7 +1944,7 @@
                                                                 <!-- Drag Handle Grip untuk Kategori -->
                                                                 <Border Grid.Column="0" Background="Transparent" Width="14" Height="18" Margin="0,0,2,0"
                                                                         Cursor="SizeAll" ToolTip="Tahan dan geser (drag &amp; drop) untuk memindahkan urutan kategori beserta seluruh tugasnya">
-                                                                    <TextBlock Text="⋮⋮" Foreground="{DynamicResource ThemeTextMuted}" FontSize="11" FontWeight="Bold"
+                                                                    <icons:IconPath Kind="DragIndicator" Fill="{DynamicResource ThemeTextMuted}" Width="14" Height="14"
                                                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                                 </Border>
 
@@ -2013,7 +2031,7 @@
                                                         <!-- Drag Grip Handle ⋮⋮ -->
                                                         <Border Grid.Column="1" Width="14" Height="20" Background="Transparent" Cursor="SizeAll"
                                                                 VerticalAlignment="Center" Margin="0,0,4,0" ToolTip="Tahan dan geser naik/turun untuk ubah urutan">
-                                                            <TextBlock Text="⋮⋮" Foreground="{DynamicResource ThemeTextMuted}" FontSize="11" FontWeight="Bold"
+                                                            <icons:IconPath Kind="DragIndicator" Fill="{DynamicResource ThemeTextMuted}" Width="14" Height="14"
                                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
 
@@ -2415,8 +2433,13 @@
 
                     <!-- Bottom Status & Actions -->
                     <DockPanel Grid.Row="3" LastChildFill="True">
-                        <Button DockPanel.Dock="Right" Style="{StaticResource SmallPillButton}" Command="{Binding TogglePrayerPanelCommand}" 
-                                Content="&#x2190; Kembali" Padding="10,4" Margin="6,0,0,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SmallPillButton}" Command="{Binding TogglePrayerPanelCommand}"
+                                Padding="10,4" Margin="6,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <icons:IconPath Kind="ArrowBack" Width="12" Height="12" Margin="0,0,4,0"/>
+                                <TextBlock Text="Kembali" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="Pengingat aktif: Sebelum (-10m) &#x2022; Saat Adzan &#x2022; Sesudah (+15m)" FontSize="10" Foreground="{DynamicResource ThemeTextMuted}"/>
                         </StackPanel>
@@ -2480,7 +2503,7 @@
                             <!-- Standby / Empty State when no track is playing -->
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                         Visibility="{Binding HasTrack, Converter={StaticResource InverseBoolToVis}}">
-                                <TextBlock Text="&#x266A;" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource ThemeTextMuted}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <icons:IconPath Kind="MusicNote" Fill="{DynamicResource ThemeTextMuted}" Width="36" Height="36" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                                 <TextBlock Text="Belum Ada Lagu yang Diputar" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource ThemeTextBody}" HorizontalAlignment="Center"/>
                                 <TextBlock Text="Putar musik dari YouTube Music, Spotify, atau browser untuk menampilkan lirik karaoke otomatis."
                                            FontSize="12.5" Foreground="{DynamicResource ThemeTextSecondary}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,6,0,16"/>

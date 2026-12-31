@@ -4,6 +4,7 @@ using System.Windows.Threading;
 using TamaNotch.Helpers;
 using TamaNotch.Models;
 using TamaNotch.Services.AirQuality;
+using TamaNotch.Services.Bluetooth;
 using TamaNotch.Services.Bmkg;
 using TamaNotch.Services.Location;
 using TamaNotch.Services.Lyrics;
@@ -50,7 +51,8 @@ public partial class MainViewModel : ViewModelBase
         IClaudeUsageService? claudeUsageService = null,
         IWelcomeBackService? welcomeBackService = null,
         INotesService? notesService = null,
-        ISystemMonitorService? systemMonitorService = null)
+        ISystemMonitorService? systemMonitorService = null,
+        IBluetoothBatteryService? bluetoothBatteryService = null)
     {
         _mediaService = mediaService;
         _lyricsService = lyricsService;
@@ -95,6 +97,7 @@ public partial class MainViewModel : ViewModelBase
         InitializeClaudeUsage(claudeUsageService);
         InitializeNotes(notesService);
         InitializeSystemMonitor(systemMonitorService);
+        InitializeBluetoothBattery(bluetoothBatteryService);
 
         _radioService.StateChanged += OnRadioStateChanged;
         _radioService.StationChanged += _ => OnRadioStateChanged();
@@ -219,7 +222,7 @@ public partial class MainViewModel : ViewModelBase
         {
             var active = ActiveWellnessNotification;
             if (active == null) return;
-            if (active.Kind != WellnessReminderKind.Welcome) _wellnessService.Snooze(active.Kind, 10);
+            if (active.Kind is WellnessReminderKind.Drink or WellnessReminderKind.Move) _wellnessService.Snooze(active.Kind, 10);
             ActiveWellnessNotification = null;
         });
         DismissWellnessNotificationCommand = new RelayCommand(() => ActiveWellnessNotification = null);
@@ -820,6 +823,7 @@ ExpandPrayerWindowCommand = new RelayCommand(() => IsPrayerWindowCompact = false
         }
 
         if (Settings.EnableClaudeUsage) _claudeUsageService.Start();
+        SyncBluetoothBatteryWithSettings();
 
         if (_googleDriveSyncService.IsConnected && Settings.GoogleDriveAutoSync)
         {

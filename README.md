@@ -28,6 +28,7 @@ TAMANOTCH adalah widget *Dynamic Island* di bagian atas layar Windows. Saat idle
 | **To-do** | Kategori bercabang, drag and drop, deadline dengan pengingat, jendela lepas, sinkronisasi Google Drive |
 | **Browser mengambang** | Jendela web bebas dengan fullscreen dalam jendela, preset ukuran, selalu di atas |
 | **Pengingat kesehatan** | Pengingat gerak dan minum selama jam kerja (interval, target gelas, jam kerja bisa diatur), penghitung gelas harian yang bisa ditambah langsung dengan klik di notch, jeda otomatis saat Anda pergi dari komputer |
+| **Baterai Bluetooth** | Baterai mouse, keyboard, headset, dan perangkat Bluetooth lain yang terhubung di island dan panel Monitor Sistem, dengan peringatan saat 20% atau kurang |
 | **Pemakaian Claude** | Memantau kuota paket Claude Pro/Max (sesi 5 jam dan mingguan 7 hari) di jendela sendiri, lencana di island, dan notifikasi tray. Mati secara bawaan; lihat catatan di bawah |
 | **Sapaan** | "Selamat datang kembali, <nama>" di notch saat Anda memakai komputer lagi setelah lama pergi (idle, terkunci, atau sleep); nama dan ambang idle diatur di Pengaturan |
 | **Pengaturan & tema** | Pengaturan bersidebar; tema Gelap, Putih, dan Liquid Glass; geser posisi notch kiri/kanan, ukuran mata idle, hotkey, pilihan komponen |

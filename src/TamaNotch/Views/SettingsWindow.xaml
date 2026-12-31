@@ -552,6 +552,17 @@
                     </StackPanel>
                 </Border>
 
+                <!-- Baterai Bluetooth -->
+                <Border Style="{StaticResource CategoryCard}" Tag="Sticky Note &amp; Monitor">
+                    <StackPanel>
+                        <TextBlock Text="Baterai Bluetooth" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Tampilkan baterai perangkat Bluetooth di island" IsChecked="{Binding EnableBluetoothBattery, Mode=TwoWay}"/>
+                        <CheckBox Content="Peringatkan saat baterai 20% atau kurang" IsChecked="{Binding BluetoothLowBatteryAlert, Mode=TwoWay}" IsEnabled="{Binding EnableBluetoothBattery}"/>
+                        <TextBlock Text="Baterai mouse, keyboard, headset, dan perangkat lain yang sedang terhubung lewat Bluetooth, sesuai angka di Windows. Island menampilkan yang terendah; daftar lengkap ada di panel Monitor Sistem. Perangkat dengan dongle USB dan perangkat yang tidak melaporkan baterai tidak punya angka."
+                                   TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextSecondary}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
                 <!-- Taskbar transparan (TranslucentTB) -->
                 <Border Style="{StaticResource CategoryCard}" Tag="Tema">
                     <StackPanel>

@@ -6,7 +6,10 @@ public enum WellnessReminderKind
     Drink,
 
     /// <summary>Sapaan setelah kembali dari idle lama; hanya tampil di notch.</summary>
-    Welcome
+    Welcome,
+
+    /// <summary>Baterai perangkat Bluetooth lemah; tidak bisa ditunda.</summary>
+    Battery
 }
 
 public class WellnessNotificationEvent

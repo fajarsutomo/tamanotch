@@ -303,8 +303,9 @@ public class BmkgEarthquakeItem
     public bool HasPotensi => !string.IsNullOrWhiteSpace(Potensi) && Potensi.Trim() != "-";
     public bool HasShakemap => !string.IsNullOrWhiteSpace(ShakemapFileName);
 
+    // Gambar dilayani host statis; alamat lama di data.bmkg.go.id kini dialihkan ke halaman web.
     public string ShakemapUrl => HasShakemap
-        ? $"https://data.bmkg.go.id/DataMKG/TEWS/{ShakemapFileName.Trim()}"
+        ? $"https://static.bmkg.go.id/{ShakemapFileName.Trim()}"
         : string.Empty;
 
     public string GoogleMapsUrl => !string.IsNullOrWhiteSpace(Coordinates)

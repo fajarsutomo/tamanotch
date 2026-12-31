@@ -877,7 +877,8 @@
                             </Border.InputBindings>
                             <Border.ContextMenu>
                                 <ContextMenu Background="{DynamicResource ThemeSurfaceDeep}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1.2">
-                                    <MenuItem Header="Tunda 10 menit" Command="{Binding WellnessSnoozeCommand}" Foreground="{DynamicResource ThemeText}"/>
+                                    <MenuItem Header="Tunda 10 menit" Command="{Binding WellnessSnoozeCommand}" Foreground="{DynamicResource ThemeText}"
+                                              Visibility="{Binding CanSnoozeWellness, Converter={StaticResource BoolToVis}}"/>
                                     <MenuItem Header="Tutup" Command="{Binding DismissWellnessNotificationCommand}" Foreground="{DynamicResource ThemeText}"/>
                                 </ContextMenu>
                             </Border.ContextMenu>
@@ -1100,6 +1101,21 @@
                                 </Border.InputBindings>
                                 <TextBlock Text="{Binding UptimeText}" Foreground="{Binding UptimeBrush}"
                                            FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Pill baterai Bluetooth: perangkat terhubung dengan baterai terendah; daftar lengkap di tooltip dan panel Monitor -->
+                            <Border Style="{StaticResource NotchPrayerPillStyle}" Visibility="{Binding ShowBluetoothBatteryPill, Converter={StaticResource BoolToVis}}"
+                                    Height="30" Margin="6,0,0,0" Padding="9,2,10,2" Cursor="Hand"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    ToolTip="{Binding BluetoothBatteryToolTip}">
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding OpenMonitorCommand}"/>
+                                </Border.InputBindings>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <icons:IconPath Kind="{Binding BluetoothBatteryIcon}" Fill="{DynamicResource ThemeTextBody}" Width="13" Height="13" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding BluetoothBatteryText}" Foreground="{Binding BluetoothBatteryBrush}"
+                                               FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
                             </Border>
                         </StackPanel>
 
@@ -2641,7 +2657,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Icon: jalan (gerak) atau tetes air (minum) -->
+                        <!-- Icon: jalan (gerak), tetes air (minum), atau baterai lemah -->
                         <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="{DynamicResource ThemeSurface}" Margin="0,0,10,0">
                             <Grid>
                                 <Path Width="17" Height="17" Stretch="Uniform" Fill="#FF7EB6" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -2650,6 +2666,9 @@
                                         <Style TargetType="Path">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding ActiveWellnessNotification.Kind}" Value="Drink">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ActiveWellnessNotification.Kind}" Value="Battery">
                                                     <Setter Property="Visibility" Value="Collapsed"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
@@ -2669,6 +2688,18 @@
                                         </Style>
                                     </Path.Style>
                                 </Path>
+                                <icons:IconPath Kind="BatteryAlert" Width="18" Height="18" Fill="#FF5252">
+                                    <icons:IconPath.Style>
+                                        <Style TargetType="icons:IconPath">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ActiveWellnessNotification.Kind}" Value="Battery">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </icons:IconPath.Style>
+                                </icons:IconPath>
                             </Grid>
                         </Border>
 
@@ -2687,6 +2718,7 @@
                         <!-- Tunda 10 menit -->
                         <Button Grid.Column="3" Command="{Binding WellnessSnoozeCommand}"
                                 Style="{StaticResource SmallPillButton}" Content="Tunda 10 mnt" ToolTip="Ingatkan lagi 10 menit lagi"
+                                Visibility="{Binding CanSnoozeWellness, Converter={StaticResource BoolToVis}}"
                                 Height="24" Padding="8,0" Margin="0,0,6,0" VerticalAlignment="Center"/>
 
                         <!-- Tutup -->

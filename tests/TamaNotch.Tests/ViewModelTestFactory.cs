@@ -92,6 +92,19 @@ internal static class ViewModelTestFactory
         public void Dispose() { }
     }
 
+    public sealed class StubBluetoothBattery : TamaNotch.Services.Bluetooth.IBluetoothBatteryService
+    {
+        public event EventHandler? Updated;
+        public IReadOnlyList<TamaNotch.Services.Bluetooth.BluetoothBatteryDevice> Devices { get; private set; } = Array.Empty<TamaNotch.Services.Bluetooth.BluetoothBatteryDevice>();
+        public bool IsRunning { get; private set; }
+        public int Refreshes { get; private set; }
+        public void Start() => IsRunning = true;
+        public void Stop() => IsRunning = false;
+        public Task RefreshAsync() { Refreshes++; return Task.CompletedTask; }
+        public void Report(params TamaNotch.Services.Bluetooth.BluetoothBatteryDevice[] devices) { Devices = devices; Updated?.Invoke(this, EventArgs.Empty); }
+        public void Dispose() { }
+    }
+
     public static MainViewModel CreateMain(
         MemorySettings? settings = null,
         TamaNotch.Services.AirQuality.IAirQualityService? airQuality = null,
@@ -99,7 +112,8 @@ internal static class ViewModelTestFactory
         TamaNotch.Services.ClaudeUsage.IClaudeUsageService? claudeUsage = null,
         TamaNotch.Services.Wellness.IWelcomeBackService? welcomeBack = null,
         TamaNotch.Services.Notes.INotesService? notes = null,
-        TamaNotch.Services.SystemMonitor.ISystemMonitorService? systemMonitor = null)
+        TamaNotch.Services.SystemMonitor.ISystemMonitorService? systemMonitor = null,
+        TamaNotch.Services.Bluetooth.IBluetoothBatteryService? bluetoothBattery = null)
     {
         var vm = new MainViewModel(new StubMedia(), new StubLyrics(), settings ?? new MemorySettings(),
             airQualityService: airQuality ?? new StubAirQuality(),
@@ -107,7 +121,8 @@ internal static class ViewModelTestFactory
             claudeUsageService: claudeUsage ?? new StubClaudeUsage(),
             welcomeBackService: welcomeBack ?? new StubWelcomeBack(),
             notesService: notes,
-            systemMonitorService: systemMonitor);
+            systemMonitorService: systemMonitor,
+            bluetoothBatteryService: bluetoothBattery ?? new StubBluetoothBattery());
         vm.CurrentMode = PanelMode.Compact;
         return vm;
     }

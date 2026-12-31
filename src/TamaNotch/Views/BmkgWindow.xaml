@@ -961,17 +961,22 @@
                                 </WrapPanel>
 
                                 <!-- Pratinjau Gambar Shakemap Resmi BMKG -->
-                                <Border Visibility="{Binding IsShowingShakemap, Converter={StaticResource BoolToVis}}"
+                                <Border Visibility="{Binding ShowShakemapPanel, Converter={StaticResource BoolToVis}}"
                                         Background="{DynamicResource ThemeSurfaceDeep}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="10" Padding="6" Margin="0,2,0,0">
                                     <StackPanel>
                                         <TextBlock Text="PETA GUNCANGAN (SHAKEMAP BMKG)" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource ThemeTextSecondary}" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                                        <Border CornerRadius="8" ClipToBounds="True" MaxHeight="220" HorizontalAlignment="Center" Cursor="Hand"
+                                        <Border CornerRadius="8" ClipToBounds="True" MaxHeight="220" HorizontalAlignment="Center" Cursor="Hand" Background="Transparent"
                                                 ToolTip="Klik untuk memperbesar Peta Guncangan (Shakemap) di browser">
                                             <Border.InputBindings>
                                                 <MouseBinding MouseAction="LeftClick" Command="{Binding OpenShakemapBrowserCommand}"/>
                                             </Border.InputBindings>
-                                            <Image Source="{Binding LatestEarthquake.ShakemapUrl}" Stretch="Uniform" MaxHeight="215"
-                                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <Grid>
+                                                <Image Source="{Binding ShakemapImage}" Stretch="Uniform" MaxHeight="215"
+                                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                <TextBlock Text="{Binding ShakemapStatus}" FontSize="11" Margin="8,10" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource ThemeTextSecondary}" HorizontalAlignment="Center"
+                                                           Visibility="{Binding HasShakemapStatus, Converter={StaticResource BoolToVis}}"/>
+                                            </Grid>
                                         </Border>
                                     </StackPanel>
                                 </Border>

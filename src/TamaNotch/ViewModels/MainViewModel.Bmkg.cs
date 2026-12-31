@@ -170,7 +170,10 @@ public partial class MainViewModel
     public bool IsShowingShakemap
     {
         get => _isShowingShakemap;
-        set => SetProperty(ref _isShowingShakemap, value);
+        set
+        {
+            if (SetProperty(ref _isShowingShakemap, value)) RefreshShakemap();
+        }
     }
 
     public bool IsEditingCustomAdm4
@@ -543,6 +546,11 @@ public partial class MainViewModel
                 UpdateMonitorRunning();
                 UpdateUptimeTimer();
             }
+            if (_bluetoothBattery is not null)
+            {
+                base.OnPropertyChanged(nameof(ShowBluetoothBatteryPill));
+                if (ShowComponentIcons) _ = _bluetoothBattery.RefreshAsync();
+            }
         }
         if (propertyName is nameof(ShowComponentIcons) or nameof(ShowIdleEyes) or nameof(ShowCompactView)
             or nameof(HasActiveBmkgNotification) or nameof(HasActivePrayerNotification)
@@ -679,6 +687,7 @@ public partial class MainViewModel
             OnPropertyChanged(nameof(BmkgWeatherCloudText));
             OnPropertyChanged(nameof(BmkgWeatherRainText));
             OnPropertyChanged(nameof(LatestEarthquake));
+            RefreshShakemap();
             OnPropertyChanged(nameof(RecentEarthquakes));
             OnPropertyChanged(nameof(FeltEarthquakes));
             OnPropertyChanged(nameof(HasLatestEarthquake));

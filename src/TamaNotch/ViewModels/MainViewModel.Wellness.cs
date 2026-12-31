@@ -23,12 +23,15 @@ public partial class MainViewModel
 
     private const string WelcomeColorHex = "#B388FF";
 
+    private const string BatteryColorHex = "#FF5252";
+
     private readonly IWelcomeBackService _welcomeBackService;
 
     public string WellnessAccentColor => _activeWellnessNotification?.Kind switch
     {
         WellnessReminderKind.Drink => DrinkColorHex,
         WellnessReminderKind.Welcome => WelcomeColorHex,
+        WellnessReminderKind.Battery => BatteryColorHex,
         _ => MoveColorHex
     };
 
@@ -41,7 +44,12 @@ public partial class MainViewModel
     private static readonly System.Windows.Media.Brush WelcomeFrameBrush = TamaNotch.Helpers.NeonPalette.Freeze(
         new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(WelcomeColorHex)));
 
+    private static readonly System.Windows.Media.Brush BatteryFrameBrush = TamaNotch.Helpers.NeonPalette.Freeze(
+        new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(BatteryColorHex)));
+
     private static readonly System.Windows.Media.Effects.Effect WelcomeGlow = CreateGlow(WelcomeColorHex);
+
+    private static readonly System.Windows.Media.Effects.Effect BatteryGlow = CreateGlow(BatteryColorHex);
 
     private static readonly System.Windows.Media.Effects.Effect DrinkGlow = CreateGlow(DrinkColorHex);
 
@@ -59,9 +67,14 @@ public partial class MainViewModel
 
     private bool IsWelcome => _activeWellnessNotification?.Kind == WellnessReminderKind.Welcome;
 
-    public System.Windows.Media.Brush WellnessFrameBrush => IsWelcome ? WelcomeFrameBrush : IsDrinkReminder ? DrinkFrameBrush : MoveFrameBrush;
+    private bool IsBatteryAlert => _activeWellnessNotification?.Kind == WellnessReminderKind.Battery;
 
-    public System.Windows.Media.Effects.Effect WellnessGlowEffect => IsWelcome ? WelcomeGlow : IsDrinkReminder ? DrinkGlow : MoveGlow;
+    /// <summary>Hanya pengingat minum/gerak yang bisa ditunda.</summary>
+    public bool CanSnoozeWellness => _activeWellnessNotification?.Kind is WellnessReminderKind.Drink or WellnessReminderKind.Move;
+
+    public System.Windows.Media.Brush WellnessFrameBrush => IsBatteryAlert ? BatteryFrameBrush : IsWelcome ? WelcomeFrameBrush : IsDrinkReminder ? DrinkFrameBrush : MoveFrameBrush;
+
+    public System.Windows.Media.Effects.Effect WellnessGlowEffect => IsBatteryAlert ? BatteryGlow : IsWelcome ? WelcomeGlow : IsDrinkReminder ? DrinkGlow : MoveGlow;
 
     // Prioritas notch: peringatan BMKG berat, sholat, lalu pengingat kesehatan.
     public bool ShowWellnessNotch => HasActiveWellnessNotification && IsCompactMode && ShowIdleEyes && !ShowAlertNotch && !ShowPrayerNotch;
@@ -90,7 +103,7 @@ public partial class MainViewModel
             if (n == null) return string.Empty;
             return n.Kind == WellnessReminderKind.Welcome
                 ? $"{n.Title}\n{n.Message}\nKlik untuk menutup"
-                : $"{n.Title}\n{n.Message}\nKlik: {n.PrimaryActionText} • Klik kanan: tunda 10 menit atau tutup";
+                : $"{n.Title}\n{n.Message}\nKlik: {n.PrimaryActionText} • Klik kanan: {(CanSnoozeWellness ? "tunda 10 menit atau tutup" : "tutup")}";
         }
     }
 
@@ -103,13 +116,18 @@ public partial class MainViewModel
 
             OnPropertyChanged(nameof(HasActiveWellnessNotification));
             OnPropertyChanged(nameof(WellnessAccentColor));
+            OnPropertyChanged(nameof(CanSnoozeWellness));
             OnPropertyChanged(nameof(WellnessFrameBrush));
             OnPropertyChanged(nameof(WellnessGlowEffect));
             OnPropertyChanged(nameof(WellnessNotchTooltip));
             // Notifikasi menahan island terbuka saat banner-nya tampil; setelah hilang, kembali ke idle bila kursor sudah pergi.
             if (value == null) ScheduleHoverCollapse();
             _wellnessDismissTimer?.Stop();
-            if (value == null) return;
+            if (value == null)
+            {
+                ShowPendingBatteryNotification();
+                return;
+            }
 
             _wellnessDismissTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(value.Kind == WellnessReminderKind.Welcome ? 20 : 40) };
             _wellnessDismissTimer.Tick += (s, e) =>

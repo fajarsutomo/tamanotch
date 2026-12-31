@@ -36,6 +36,8 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(DropFrameBrush));
         OnPropertyChanged(nameof(DropGlowEffect));
         OnPropertyChanged(nameof(UptimeBrush));
+        OnPropertyChanged(nameof(BluetoothBatteryBrush));
+        OnPropertyChanged(nameof(BluetoothBatteryItems));
     }
 
     public const double MaxDropTopRadius = 16;

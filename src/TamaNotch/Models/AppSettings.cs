@@ -223,6 +223,12 @@ public class AppSettings
     /// <summary>Pil uptime komputer di baris info island.</summary>
     public bool ShowUptimeInIsland { get; set; } = true;
 
+    /// <summary>Baterai perangkat Bluetooth yang terhubung (pil di island dan daftar di panel Monitor).</summary>
+    public bool EnableBluetoothBattery { get; set; } = true;
+
+    /// <summary>Peringatan sekali per perangkat saat baterainya 20% atau kurang.</summary>
+    public bool BluetoothLowBatteryAlert { get; set; } = true;
+
     /// <summary>Jalankan TranslucentTB (taskbar transparan) setiap TAMANOTCH start.</summary>
     public bool LaunchTranslucentTb { get; set; } = false;
     public bool IsClaudeUsageWindowOpen { get; set; } = false;

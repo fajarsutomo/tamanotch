@@ -11,6 +11,22 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.14.0] - 2026-12-31
+
+### Ditambahkan
+- **Baterai perangkat Bluetooth.** Pil baru di baris info island menampilkan ikon dan persentase perangkat terhubung dengan baterai terendah (mouse, keyboard, headset, speaker, HP, gamepad); tooltip-nya memuat semua perangkat, dan klik membuka panel Monitor Sistem.
+- Daftar baterai semua perangkat Bluetooth yang terhubung di panel Monitor Sistem. Perangkat yang tidak melaporkan baterainya tetap terdaftar tanpa angka; perangkat terputus tidak ditampilkan karena Windows hanya menyimpan angka lamanya.
+- Peringatan di notch saat baterai 20% atau kurang: sekali per perangkat, aktif lagi setelah terisi sampai 30%. Pengingat minum/gerak yang sedang tampil tidak ditimpa.
+- Dua sakelar di Pengaturan > Sticky Note & Monitor (aktif bawaan): tampilan baterai dan peringatannya. Data dibaca dari Windows tiap 5 menit dan saat island dibuka.
+
+### Diubah
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.14.0.
+
+### Diperbaiki
+- Alamat shakemap BMKG diperbarui ke `static.bmkg.go.id`; alamat lama di `data.bmkg.go.id` kini dialihkan ke halaman web, sehingga "Perbesar Shakemap" membuka halaman yang salah.
+- Pratinjau shakemap tidak lagi kosong tanpa penjelasan. Host gambar BMKG saat ini meminta verifikasi browser (Cloudflare) sehingga gambar umumnya tidak bisa dimuat di dalam aplikasi; panel menampilkan keterangan yang bisa diklik untuk membukanya di browser.
+- Panel shakemap yang sedang terbuka tidak lagi kosong saat gempa terbaru tidak punya shakemap; panelnya disembunyikan.
+
 ## [1.13.1] - 2026-12-28
 
 ### Diperbaiki

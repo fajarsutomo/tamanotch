@@ -987,6 +987,7 @@ public partial class MainWindow : Window
         _viewModel.SyncClaudeUsageWithSettings();
         _viewModel.SyncNotesWithSettings();
         _viewModel.SyncSystemMonitorWithSettings();
+        _viewModel.SyncBluetoothBatteryWithSettings();
         _viewModel.SyncRadioLyricsWithSettings();
         _viewModel.SyncIdleLyricsWithSettings();
         _viewModel.RefreshComponentLayout();
@@ -1710,6 +1711,7 @@ public partial class MainWindow : Window
         _viewModel.RadioService.Dispose();
         _viewModel.QuranService.Dispose();
         _viewModel.ClaudeUsageService.Dispose();
+        _viewModel.BluetoothBatteryService.Dispose();
         _viewModel.LiveTvService.Dispose();
         _viewModel.BmkgService.Dispose();
         _bmkgWindow?.ForceClose();

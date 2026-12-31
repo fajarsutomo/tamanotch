@@ -63,6 +63,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -141,5 +142,38 @@
                 </StackPanel>
             </Border>
         </UniformGrid>
+
+        <!-- Baterai perangkat Bluetooth yang terhubung (terendah lebih dulu) -->
+        <ItemsControl Grid.Row="2" ItemsSource="{Binding BluetoothBatteryItems}" Focusable="False"
+                      Visibility="{Binding HasBluetoothDevices, Converter={StaticResource BoolToVis}}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource MetricCard}" Padding="10,6">
+                        <StackPanel Orientation="Horizontal">
+                            <icons:IconPath Kind="{Binding Icon}" Fill="{DynamicResource ThemeTextSecondary}" Width="14" Height="14" Margin="0,0,7,0"/>
+                            <TextBlock Text="{Binding Name}" FontSize="11.5" MaxWidth="180" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="{Binding PercentText}" FontSize="11.5" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasLevel}" Value="True">
+                                                <Setter Property="Foreground" Value="{Binding Brush}"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Grid>
 </UserControl>

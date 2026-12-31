@@ -1029,6 +1029,23 @@ public class BmkgService : IBmkgService
         return result;
     }
 
+    /// <summary>
+    /// Unduh gambar BMKG (shakemap) sebagai gambar beku. Host gambarnya dijaga Cloudflare yang bisa meminta verifikasi
+    /// browser (403) kepada aplikasi; pemanggil harus siap gagal dan menawarkan membuka gambar di browser.
+    /// </summary>
+    public static async Task<System.Windows.Media.ImageSource> DownloadImageAsync(string url)
+    {
+        var bytes = await _httpClient.GetByteArrayAsync(url).ConfigureAwait(false);
+        using var stream = new System.IO.MemoryStream(bytes);
+        var image = new System.Windows.Media.Imaging.BitmapImage();
+        image.BeginInit();
+        image.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+        image.StreamSource = stream;
+        image.EndInit();
+        image.Freeze();
+        return image;
+    }
+
     private static async Task<BmkgEarthquakeItem?> FetchSingleEarthquakeAsync(string url, CancellationToken cancellationToken)
     {
         var json = await _httpClient.GetStringAsync(url, cancellationToken);

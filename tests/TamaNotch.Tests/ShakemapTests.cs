@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using TamaNotch.Models;
+using TamaNotch.Services.Bmkg;
 using Xunit;
 
 namespace TamaNotch.Tests;
@@ -56,10 +57,22 @@ public class ShakemapTests
         await vm.LoadShakemapAsync("a");
         Assert.Null(vm.ShakemapImage);
 
-        vm.IsShowingShakemap = true;
-        vm.IsShowingShakemap = false;
+        vm.IsShakemapOnScreen = true;
+        vm.IsShakemapOnScreen = false;
         await vm.LoadShakemapAsync("a");
         Assert.NotNull(vm.ShakemapImage);
         Assert.False(vm.HasShakemapStatus);
+    }
+
+    [Theory]
+    [InlineData("[612,718]", 612, 718)]
+    [InlineData("null", 0, 0)]
+    [InlineData("[0,0]", 0, 0)]
+    [InlineData("[612,99999]", 0, 0)]
+    public void ImageSize_IsReadOnlyFromAPlausibleImage(string json, int width, int height)
+    {
+        var size = ShakemapCapture.ParseImageSize(json);
+        Assert.Equal(width, size?.Width ?? 0);
+        Assert.Equal(height, size?.Height ?? 0);
     }
 }

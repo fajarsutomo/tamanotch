@@ -3,15 +3,29 @@ using System.Windows.Media;
 
 namespace TamaNotch.ViewModels;
 
-/// <summary>Pratinjau shakemap gempa terbaru di jendela BMKG; gambar baru diunduh saat panelnya dibuka.</summary>
+/// <summary>Pratinjau shakemap gempa terbaru di jendela BMKG; gambar baru dimuat saat panelnya terlihat di layar.</summary>
 public partial class MainViewModel
 {
-    private Func<string, Task<ImageSource>> _shakemapLoader = Services.Bmkg.BmkgService.DownloadImageAsync;
+    private Func<string, Task<ImageSource>> _shakemapLoader = Services.Bmkg.ShakemapCapture.LoadAsync;
     private ImageSource? _shakemapImage;
     private string _shakemapStatus = string.Empty;
     private string? _shakemapRequestedUrl;
+    private bool _isShakemapOnScreen;
 
-    /// <summary>Pengunduh gambar yang bisa diganti di tes.</summary>
+    /// <summary>
+    /// Diisi jendela BMKG saat panelnya muncul/hilang (jendela tertutup, mode compact, dan tab lain = false),
+    /// supaya browser tidak dijalankan untuk gambar yang tidak dilihat.
+    /// </summary>
+    public bool IsShakemapOnScreen
+    {
+        get => _isShakemapOnScreen;
+        set
+        {
+            if (SetProperty(ref _isShakemapOnScreen, value)) RefreshShakemap();
+        }
+    }
+
+    /// <summary>Pemuat gambar yang bisa diganti di tes.</summary>
     public void SetShakemapLoader(Func<string, Task<ImageSource>> loader) => _shakemapLoader = loader;
 
     /// <summary>Panel disembunyikan bila gempa terbaru tidak punya shakemap (BMKG tidak selalu menyertakannya).</summary>
@@ -35,13 +49,13 @@ public partial class MainViewModel
 
     public bool HasShakemapStatus => _shakemapStatus.Length > 0;
 
-    /// <summary>Dipanggil saat panel dibuka/ditutup dan saat data gempa berganti.</summary>
+    /// <summary>Dipanggil saat panel muncul/hilang dan saat data gempa berganti.</summary>
     private void RefreshShakemap()
     {
         OnPropertyChanged(nameof(ShowShakemapPanel));
-        // Unduhan yang gagal hanya diulang saat panel dibuka lagi, bukan di setiap pembaruan data.
-        if (!IsShowingShakemap && ShakemapImage == null) _shakemapRequestedUrl = null;
-        if (ShowShakemapPanel) _ = LoadShakemapAsync(LatestEarthquake!.ShakemapUrl);
+        // Pemuatan yang gagal hanya diulang saat panel muncul lagi, bukan di setiap pembaruan data.
+        if (!IsShakemapOnScreen && ShakemapImage == null) _shakemapRequestedUrl = null;
+        if (IsShakemapOnScreen && ShowShakemapPanel) _ = LoadShakemapAsync(LatestEarthquake!.ShakemapUrl);
     }
 
     public async Task LoadShakemapAsync(string url)
@@ -53,7 +67,7 @@ public partial class MainViewModel
         try
         {
             var image = await _shakemapLoader(url);
-            if (_shakemapRequestedUrl != url) return; // gempa sudah berganti selama mengunduh
+            if (_shakemapRequestedUrl != url) return; // gempa sudah berganti selama memuat
             ShakemapImage = image;
             ShakemapStatus = string.Empty;
         }

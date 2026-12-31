@@ -23,6 +23,7 @@ public partial class BmkgWindow : Window
         Loaded += BmkgWindow_Loaded;
         LocationChanged += BmkgWindow_LocationChanged;
         SizeChanged += BmkgWindow_SizeChanged;
+        ShakemapPanel.IsVisibleChanged += (_, _) => _viewModel.IsShakemapOnScreen = ShakemapPanel.IsVisible;
 
         _viewModel.PropertyChanged += (s, e) =>
         {

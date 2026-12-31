@@ -11,6 +11,13 @@ TAMANOTCH memakai versi `x.y` dengan aturan yang sama sebelum dan sesudah rilis:
 
 Angka pertama: `0` selama belum ada rilis (`0.x.y`, versi pengembangan, dimulai dari `0.1.0`); aturan x/y di atas berlaku juga selama pengembangan. Rilis pertama dengan installer (Inno Setup) memakai `1.0.0`, lalu berlanjut sebagai `1.x.y`. Versi dasar DRANOTCH hanya dicatat sebagai atribusi (lihat README dan LICENSE).
 
+## [1.14.1] - 2026-12-31
+
+### Diperbaiki
+- Pratinjau shakemap kini tampil di dalam jendela BMKG. Gambarnya dimuat lewat WebView2 (host gambar BMKG menolak permintaan langsung dari aplikasi), disalin ke panel, lalu browsernya ditutup. Bila gagal, keterangan "buka di browser" tetap muncul.
+- Shakemap hanya dimuat saat panelnya terlihat, tidak lagi pada setiap pembaruan data BMKG di latar belakang.
+- Versi cadangan di halaman unduhan (`docs/index.html`) diganti ke v1.14.1.
+
 ## [1.14.0] - 2026-12-31
 
 ### Ditambahkan

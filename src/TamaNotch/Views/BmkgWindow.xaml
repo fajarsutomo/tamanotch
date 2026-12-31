@@ -961,7 +961,7 @@
                                 </WrapPanel>
 
                                 <!-- Pratinjau Gambar Shakemap Resmi BMKG -->
-                                <Border Visibility="{Binding ShowShakemapPanel, Converter={StaticResource BoolToVis}}"
+                                <Border x:Name="ShakemapPanel" Visibility="{Binding ShowShakemapPanel, Converter={StaticResource BoolToVis}}"
                                         Background="{DynamicResource ThemeSurfaceDeep}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="10" Padding="6" Margin="0,2,0,0">
                                     <StackPanel>
                                         <TextBlock Text="PETA GUNCANGAN (SHAKEMAP BMKG)" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource ThemeTextSecondary}" HorizontalAlignment="Center" Margin="0,0,0,4"/>
